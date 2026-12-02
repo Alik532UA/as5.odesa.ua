@@ -465,7 +465,8 @@ describe('рантайм дій CI перевірений, а не вгадан�
 		'actions/upload-artifact@v7': 'node24',
 		'actions/configure-pages@v6': 'node24',
 		'actions/upload-pages-artifact@v5': 'composite',
-		'actions/deploy-pages@v5': 'node24'
+		'actions/deploy-pages@v5': 'node24',
+		'actions/github-script@v8': 'node24'
 	};
 
 	/** Рантайми, які ще не застаріли. `composite` не має власного. */
