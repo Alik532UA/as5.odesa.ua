@@ -4,7 +4,7 @@
 	import StampModal from '#lib/components/documents/StampModal.svelte';
 	import { t, locale } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
-	import { BookOpen, ShieldCheck, FileCheck, ArrowRight } from 'lucide-svelte';
+	import { BookOpen, ShieldCheck, FileCheck, ArrowRight } from '@lucide/svelte';
 
 	let activeTab: 'current' | 'archive' = $state('current');
 	let selectedStampProgram: EducationalProgram | null = $state(null);

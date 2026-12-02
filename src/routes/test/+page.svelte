@@ -114,6 +114,7 @@
 			}
 			
 			try {
+				// eslint-disable-next-line svelte/no-navigation-without-resolve -- URL сформовано з поточного page.url.href разом із базовим шляхом
 				goto(url.toString(), { shallow: true, replace: true, state: { keepfocus: true } });
 			} catch(e) {
 				// Router might not be ready yet.

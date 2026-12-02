@@ -3,7 +3,7 @@
 	import SettingsPanel from "./SettingsPanel.svelte";
 	import MobileMenu from "./MobileMenu.svelte";
 	import SettingsIcon from "./icons/SettingsIcon.svelte";
-	import { Menu } from "lucide-svelte";
+	import { Menu } from "@lucide/svelte";
 	import { ui } from "#lib/states/ui.svelte.ts";
 	import { t } from "svelte-i18n";
 	import { page } from "$app/state";

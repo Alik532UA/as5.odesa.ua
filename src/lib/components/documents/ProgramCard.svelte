@@ -3,7 +3,7 @@
 	import CurriculumTable from './CurriculumTable.svelte';
 	import { resolve } from '$app/paths';
 	import { t, locale } from 'svelte-i18n';
-	import { FileText, Download, ExternalLink, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-svelte';
+	import { FileText, Download, ExternalLink, ChevronDown, ChevronUp, ShieldCheck } from '@lucide/svelte';
 
 	interface Props {
 		program: EducationalProgram;

@@ -556,12 +556,12 @@ E2E живуть у кореневому `tests/` — **7** файлів, теж
 Різниця між схемами втричі — рівно те, чого не видно без окремого прогону на
 кожну: контраст є властивістю ПАРИ кольорів.
 
-Чотири `eslint-disable` у проєкті, кожен із причиною поруч, і число під
+Шість `eslint-disable` у проєкті, кожен із причиною поруч, і число під
 `GATE-DOC-NUMBERS`: `prefer-rest-params` у `services/analytics.ts` (gtag.js
 читає сирий `arguments`), `svelte/no-at-html-tags` у `routes/+layout.svelte`
-(JSON-LD, виняток SECURITY-v8 § 5.3) і двічі `svelte/no-navigation-without-resolve`
-на зовнішніх посиланнях підвалу — `components/FooterContactItem.svelte` і
-`components/FooterSection.svelte`.
+(JSON-LD, виняток SECURITY-v8 § 5.3) і `svelte/no-navigation-without-resolve`
+на зовнішніх посиланнях та готовому URL з `page.url.href` — `components/FooterContactItem.svelte`,
+`components/FooterSection.svelte`, `routes/competitions/+page.svelte` і `routes/test/+page.svelte`.
 
 ## Легасі-зони та списки винятків
 

@@ -168,7 +168,7 @@ describe('GATE-DOC-NUMBERS (AI-AGENT-PITFALLS-v8 § 5.5.1)', () => {
 			.filter((f) => DIRECTIVE.test(read(f)))
 			.sort();
 
-		const block = paragraph(CONTEXT, 'Чотири `eslint-disable` у проєкті');
+		const block = paragraph(CONTEXT, '`eslint-disable` у проєкті');
 		expect(block, 'абзац про eslint-disable зник із документа').not.toBe('');
 		expect(withDirective.length, 'жодного придушення — перевірка міряла б порожнечу').toBeGreaterThan(
 			0

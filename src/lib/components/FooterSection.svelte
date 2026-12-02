@@ -101,8 +101,8 @@
 
 			<!-- 3. Social icons -->
 			<div class="footer__social" id="footer-social">
-				<a
-					href={$t("footer.facebook")}
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання зі словника -->
+				<a href={$t("footer.facebook")}
 					class="footer__social-link touch-target"
 					aria-label="Facebook"
 					target="_blank"
@@ -110,8 +110,8 @@
 				>
 					<FacebookIcon size={24} />
 				</a>
-				<a
-					href={$t("footer.instagram")}
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання зі словника -->
+				<a href={$t("footer.instagram")}
 					class="footer__social-link touch-target"
 					aria-label="Instagram"
 					target="_blank"

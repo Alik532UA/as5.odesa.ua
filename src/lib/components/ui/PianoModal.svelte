@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fade } from "svelte/transition";
-	import { X } from "lucide-svelte";
+	import { X } from "@lucide/svelte";
 	import { t } from "svelte-i18n";
 	import { focusTrap } from "#lib/actions/focusTrap.ts";
 	import { PianoState } from "#lib/states/piano.svelte.ts";

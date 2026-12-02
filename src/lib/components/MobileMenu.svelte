@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fly } from "svelte/transition";
 	import { cubicInOut } from "svelte/easing";
-	import { X } from "lucide-svelte";
+	import { X } from "@lucide/svelte";
 	import { t } from "svelte-i18n";
 	import { resolve } from "$app/paths";
 	import { focusTrap } from "#lib/actions/focusTrap.ts";

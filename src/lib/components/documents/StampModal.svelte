@@ -3,7 +3,7 @@
 	import { isTypingTarget } from '#lib/services/keyboard.ts';
 	import { resolve } from '$app/paths';
 	import { t } from 'svelte-i18n';
-	import { X, Download } from 'lucide-svelte';
+	import { X, Download } from '@lucide/svelte';
 
 	interface Props {
 		isOpen: boolean;
