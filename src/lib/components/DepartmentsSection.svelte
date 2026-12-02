@@ -10,12 +10,44 @@
 	}
 
 	const departments = $derived([
-		{ id: "piano", name: $t("departments.list.piano"), iconPath: asset('/departments/piano.png') },
-		{ id: "strings", name: $t("departments.list.strings"), iconPath: asset('/departments/strings.png'), description: $t("departments.descriptions.strings") },
-		{ id: "vocal", name: $t("departments.list.vocal"), iconPath: asset('/departments/vocal.png') },
-		{ id: "pop", name: $t("departments.list.pop"), iconPath: asset('/departments/pop.png'), description: $t("departments.descriptions.pop") },
-		{ id: "theory", name: $t("departments.list.theory"), iconPath: asset('/departments/theory.png') },
-		{ id: "folk", name: $t("departments.list.folk"), iconPath: asset('/departments/folk.png'), description: $t("departments.descriptions.folk") },
+		{
+			id: "piano",
+			name: $t("departments.list.piano"),
+			iconPath: asset('departments/piano.png')
+		},
+
+		{
+			id: "strings",
+			name: $t("departments.list.strings"),
+			iconPath: asset('departments/strings.png'),
+			description: $t("departments.descriptions.strings")
+		},
+
+		{
+			id: "vocal",
+			name: $t("departments.list.vocal"),
+			iconPath: asset('departments/vocal.png')
+		},
+
+		{
+			id: "pop",
+			name: $t("departments.list.pop"),
+			iconPath: asset('departments/pop.png'),
+			description: $t("departments.descriptions.pop")
+		},
+
+		{
+			id: "theory",
+			name: $t("departments.list.theory"),
+			iconPath: asset('departments/theory.png')
+		},
+
+		{
+			id: "folk",
+			name: $t("departments.list.folk"),
+			iconPath: asset('departments/folk.png'),
+			description: $t("departments.descriptions.folk")
+		}
 	]);
 </script>
 
@@ -26,18 +58,22 @@
 	     Поставити `container-type` на саму `.dept-card` не можна: її паддінг
 	     залежав би від заміру, а замір — від паддінга (FLUID-SIZING-v8 § 7A). -->
 	<div class="dept-card-slot">
-	<article class="dept-card" {id} data-testid="department-card-{id}">
-		<div class="dept-card__icon-wrap">
-			<!-- Render image instead of SVG icon -->
+		<article
+			class="dept-card"
+			id={id}
+			data-testid="department-card-{id}"
+		>
+			<div class="dept-card__icon-wrap">
+				<!-- Render image instead of SVG icon -->
 			<img src={iconPath} alt="{name} icon" class="dept-card__icon" width="160" height="160" loading="lazy" decoding="async" data-testid="department-icon-{id}" />
-			<!-- SVG icons were the first version, kept here for reference -->
-			<!-- <Icon className="dept-card__icon" size={80} /> -->
-		</div>
-		<h3 class="dept-card__name">{name}</h3>
-		{#if description}
-			<p class="dept-card__description">{description}</p>
-		{/if}
-	</article>
+				<!-- SVG icons were the first version, kept here for reference -->
+				<!-- <Icon className="dept-card__icon" size={80} /> -->
+			</div>
+			<h3 class="dept-card__name">{name}</h3>
+			{#if description}
+				<p class="dept-card__description">{description}</p>
+			{/if}
+		</article>
 	</div>
 {/snippet}
 

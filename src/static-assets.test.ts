@@ -73,7 +73,7 @@ const ORPHAN_DEBT = { files: 57, bytes: 1_540_485 };
 const SOURCE_DIRS = ['src', 'scripts', 'tests'];
 
 /** Файли поза цими каталогами, які теж можуть посилатися на статику. */
-const SOURCE_FILES = ['svelte.config.js', 'static/llms.txt', 'static/robots.txt', 'README.md'];
+const SOURCE_FILES = ['vite.config.ts', 'static/llms.txt', 'static/robots.txt', 'README.md'];
 
 function walk(dir: string, out: string[] = []): string[] {
 	for (const entry of readdirSync(join(ROOT, dir))) {

@@ -70,7 +70,7 @@ const SITE_ORIGIN = readConst(
   "SITE_ORIGIN",
 );
 const BASE = readConst(
-  "svelte.config.js",
+  "vite.config.ts",
   /base:\s*['"]([^'"]*)['"]/,
   "paths.base",
 );

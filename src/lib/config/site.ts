@@ -1,4 +1,4 @@
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 
 /**
  * Єдине джерело публічної адреси сайту (SEO-v8 § 1).
@@ -48,7 +48,7 @@ import { base } from '$app/paths';
 export const SITE_ORIGIN = 'https://as5.odesa.ua';
 
 /** Корінь сайту: база порожня, тож це той самий origin. */
-export const SITE_ROOT = `${SITE_ORIGIN}${base}`;
+export const SITE_ROOT = `${SITE_ORIGIN}${resolve('/').replace(/\/$/, '')}`;
 
 /**
  * Запасна адреса — та сама збірка на спільному origin акаунта.

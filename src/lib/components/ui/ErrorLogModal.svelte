@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { focusTrap } from '$lib/actions/focusTrap';
-	import { errorLogger, type LoggedError } from '$lib/services/errorLogger.svelte';
+	import { focusTrap } from '#lib/actions/focusTrap.ts';
+	import { errorLogger, type LoggedError } from '#lib/services/errorLogger.svelte.ts';
 	import { AlertCircle, AlertTriangle, Bug, Check, Copy, Info, Trash2, X } from 'lucide-svelte';
 	import { onDestroy } from 'svelte';
 	import { t } from 'svelte-i18n';

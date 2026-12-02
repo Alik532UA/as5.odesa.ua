@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 /**
  * Core Web Vitals (OBSERVABILITY-v8 § 2.1).
@@ -128,7 +128,7 @@ export class WebVitals {
       observer.observe({
         type,
         buffered: true,
-        ...(durationThreshold === undefined ? {} : { durationThreshold }),
+        ...durationThreshold === undefined ? {} : { durationThreshold }
       } as unknown as PerformanceObserverInit);
       this.#observers.push(observer);
     } catch {

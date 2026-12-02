@@ -1,4 +1,4 @@
-import { browser, dev } from '$app/environment';
+import { browser, dev } from '$app/env';
 
 /**
  * Google Analytics 4.
@@ -19,7 +19,7 @@ const GA_ID: string = 'G-HE5RR7253Y';
 
 // Compared against the whole placeholder rather than searching for a run of
 // X's: real measurement IDs can contain them.
-const isConfigured = /^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== GA_ID_PLACEHOLDER;
+const isConfigured = (/^G-[A-Z0-9]{6,}$/).test(GA_ID) && GA_ID !== GA_ID_PLACEHOLDER;
 
 /**
  * Do Not Track / Global Privacy Control (ANALYTICS-v9 § 4.2).
@@ -61,13 +61,13 @@ const isTestOrLocal = () => {
 // `dev`, `localhost` та автотести відключають аналітику, щоб тестовий трафік не потрапляв у продакшн.
 const enabled = () => browser && !dev && !isTestOrLocal() && isConfigured && !optedOut();
 
-export type AnalyticsEvent =
-	| 'section_view'
-	| 'contact_click'
-	| 'language_change'
-	| 'theme_change'
-	| 'department_view'
-	| 'service_badge_click';
+export type AnalyticsEvent = 
+	'section_view' |
+	'contact_click' |
+	'language_change' |
+	'theme_change' |
+	'department_view' |
+	'service_badge_click';
 
 type EventParams = Record<string, string | number | boolean>;
 
@@ -84,7 +84,7 @@ export function initAnalytics() {
 	if (!enabled() || started) return;
 	started = true;
 
-	const dataLayer = (window.dataLayer = window.dataLayer ?? []);
+	const dataLayer = window.dataLayer = window.dataLayer ?? [];
 	window.gtag = function gtag() {
 		// gtag.js reads the raw `arguments` object back off the queue, so this
 		// cannot be an arrow function taking rest parameters.

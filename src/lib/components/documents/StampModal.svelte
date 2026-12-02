@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { focusTrap } from '$lib/actions/focusTrap';
-	import { isTypingTarget } from '$lib/services/keyboard';
-	import { asset } from '$app/paths';
+	import { focusTrap } from '#lib/actions/focusTrap.ts';
+	import { isTypingTarget } from '#lib/services/keyboard.ts';
+	import { resolve } from '$app/paths';
 	import { t } from 'svelte-i18n';
 	import { X, Download } from 'lucide-svelte';
 
@@ -59,7 +59,7 @@
 
 			<div class="stamp-modal__body" data-testid="stamp-modal-container">
 				<img
-					src={asset(stampUrl)}
+					src="{resolve('/')}{stampUrl.replace(/^\//, '')}"
 					alt={title}
 					class="stamp-modal__img"
 					loading="lazy"
@@ -69,7 +69,7 @@
 
 			<div class="stamp-modal__footer" data-testid="stamp-modal-toolbar">
 				<a
-					href={asset(downloadPdfUrl)}
+					href="{resolve('/')}{downloadPdfUrl.replace(/^\//, '')}"
 					target="_blank"
 					rel="noopener noreferrer"
 					class="stamp-modal__btn stamp-modal__btn--primary touch-target"

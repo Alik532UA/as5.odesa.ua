@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t, locale } from 'svelte-i18n';
-	import { betaChecklist } from '$lib/states/betaChecklist.svelte';
-	import type { BetaCheck, Vote } from '$lib/config/beta';
+	import { betaChecklist } from '#lib/states/betaChecklist.svelte.ts';
+	import type { BetaCheck, Vote } from '#lib/config/beta/index.ts';
 
 	/**
 	 * Один пункт чеклиста з чотирма станами відповіді.

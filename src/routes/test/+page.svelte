@@ -1,15 +1,15 @@
 <script lang="ts">
 	// Imports from News.svelte
-	import WaveBackground from "$lib/components/WaveBackground.svelte"; // Assuming Wave is in lib/components
-	import BirdIcon from "$lib/components/icons/BirdIcon.svelte"; // Assuming icons are in lib/components/icons
-	import PhotoIcon from "$lib/components/icons/PhotoIcon.svelte"; // Assuming icons are in lib/components/icons
+	import WaveBackground from "#lib/components/WaveBackground.svelte"; // Assuming Wave is in lib/components
+	import BirdIcon from "#lib/components/icons/BirdIcon.svelte"; // Assuming icons are in lib/components/icons
+	import PhotoIcon from "#lib/components/icons/PhotoIcon.svelte"; // Assuming icons are in lib/components/icons
 	import { page } from "$app/state";
-	import { browser } from "$app/environment";
-	import { replaceState } from "$app/navigation";
+	import { browser } from '$app/env';
+	import { goto } from "$app/navigation";
 	import { onMount, untrack } from "svelte";
-	import { asset, base } from "$app/paths";
-	import { validateNews, type NewsItem } from "$lib/schemas/news";
-	import { isTypingTarget } from "$lib/services/keyboard";
+	import { asset, resolve } from "$app/paths";
+	import { validateNews, type NewsItem } from "#lib/schemas/news.ts";
+	import { isTypingTarget } from "#lib/services/keyboard.ts";
 
 	// Data from News.svelte
 	const rawNews = [
@@ -70,10 +70,12 @@
 		currentIndex++;
 		if (currentIndex >= infiniteNews.length - 1) {
 			setTimeout(() => {
-				isTransitioning = false;
-				currentIndex = 1;
-				setTimeout(() => (isTransitioning = true), 50);
-			}, 700);
+					isTransitioning = false;
+					currentIndex = 1;
+					setTimeout(() => isTransitioning = true, 50);
+				},
+				700
+			);
 		}
 	}
 
@@ -82,10 +84,12 @@
 		currentIndex--;
 		if (currentIndex <= 0) {
 			setTimeout(() => {
-				isTransitioning = false;
-				currentIndex = infiniteNews.length - 2;
-				setTimeout(() => (isTransitioning = true), 50);
-			}, 700);
+					isTransitioning = false;
+					currentIndex = infiniteNews.length - 2;
+					setTimeout(() => isTransitioning = true, 50);
+				},
+				700
+			);
 		}
 	}
 
@@ -110,8 +114,8 @@
 			}
 			
 			try {
-				replaceState(url.toString(), { keepfocus: true });
-			} catch (e) {
+				goto(url.toString(), { shallow: true, replace: true, state: { keepfocus: true } });
+			} catch(e) {
 				// Router might not be ready yet.
 			}
 		});
@@ -135,12 +139,41 @@
 	}
 
 	const galleryImages = [
-		{ src: asset('/departments/folk.png'), alt: 'Gallery Image 1', title: 'Folk Music Exhibit' },
-		{ src: asset('/departments/piano.png'), alt: 'Gallery Image 2', title: 'Piano Recital Photo' },
-		{ src: asset('/departments/pop.png'), alt: 'Gallery Image 3', title: 'Pop Music Performance' },
-		{ src: asset('/departments/strings.png'), alt: 'Gallery Image 4', title: 'Strings Ensemble' },
-		{ src: asset('/departments/theory.png'), alt: 'Gallery Image 5', title: 'Music Theory Workshop' },
-		{ src: asset('/departments/vocal.png'), alt: 'Gallery Image 6', title: 'Vocal Performance' },
+		{
+			src: asset('departments/folk.png'),
+			alt: 'Gallery Image 1',
+			title: 'Folk Music Exhibit'
+		},
+
+		{
+			src: asset('departments/piano.png'),
+			alt: 'Gallery Image 2',
+			title: 'Piano Recital Photo'
+		},
+
+		{
+			src: asset('departments/pop.png'),
+			alt: 'Gallery Image 3',
+			title: 'Pop Music Performance'
+		},
+
+		{
+			src: asset('departments/strings.png'),
+			alt: 'Gallery Image 4',
+			title: 'Strings Ensemble'
+		},
+
+		{
+			src: asset('departments/theory.png'),
+			alt: 'Gallery Image 5',
+			title: 'Music Theory Workshop'
+		},
+
+		{
+			src: asset('departments/vocal.png'),
+			alt: 'Gallery Image 6',
+			title: 'Vocal Performance'
+		}
 	];
 </script>
 
@@ -148,7 +181,7 @@
      тег стояв ще й тут, а layout поруч оголошував `index, follow` — дві
      суперечливі директиви в одному `<head>`. -->
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown}></svelte:window>
 
 <!-- News Section -->
 <div class="news-divider news-divider--top" aria-hidden="true">
@@ -197,7 +230,7 @@
 							<h3 class="focus-card__title">{item.title}</h3>
 							<p class="focus-card__excerpt">Дізнайтеся більше про останні події, успіхи наших учнів та цікаві заходи у мистецькій школі.</p>
 							<!-- `/news/[id]` не маршрут і не файл — чернетка, під яку й стоїть `handleHttpError: 'warn'`; ні `resolve()`, ні `asset()` тут не застосовні. -->
-							<a href={`${base}/news/${item.id}`} class="btn-more">Читати далі →</a>
+							<a href="{resolve('/')}news/{item.id}" class="btn-more">Читати далі →</a>
 						</div>
 					</article>
 				{/each}
@@ -1100,10 +1133,17 @@
 		box-shadow: 0 15px 30px rgba(0,0,0,0.08);
 		cursor: pointer;
 	}
-	.g-bento-3x4__item { aspect-ratio: 3 / 4; }
-	.g-bento-4x3__item { aspect-ratio: 4 / 3; }
 
-	.g-bento-3x4__item img, .g-bento-4x3__item img {
+	.g-bento-3x4__item {
+		aspect-ratio: 3 / 4;
+	}
+
+	.g-bento-4x3__item {
+		aspect-ratio: 4 / 3;
+	}
+
+	.g-bento-3x4__item img,
+	.g-bento-4x3__item img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -1141,21 +1181,48 @@
 	}
 
 	/* Responsive */
+
 	@media (max-width: 1024px) {
-		.g-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.g-bento__item--0 { grid-column: span 2; }
-		.g-bento__item--1 { grid-column: span 2; }
-		.g-bento__item--2, .g-bento__item--3 { grid-column: span 1; }
-		.g-bento__item--4, .g-bento__item--5 { grid-column: span 1; }
-
-		.g-asym { flex-direction: column; }
-		.g-asym__item { width: 100%; height: 400px !important; margin: 0 !important; }
-		
-		.g-feat { flex-direction: column; height: auto; }
-		.g-feat__main { height: 500px; }
-		.g-feat__side { flex-direction: row; height: 250px; }
-
-		.g-bento-3x4, .g-bento-4x3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.g-bento {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.g-bento__item--0 {
+			grid-column: span 2;
+		}
+		.g-bento__item--1 {
+			grid-column: span 2;
+		}
+		.g-bento__item--2,
+		.g-bento__item--3 {
+			grid-column: span 1;
+		}
+		.g-bento__item--4,
+		.g-bento__item--5 {
+			grid-column: span 1;
+		}
+		.g-asym {
+			flex-direction: column;
+		}
+		.g-asym__item {
+			width: 100%;
+			height: 400px !important;
+			margin: 0 !important;
+		}
+		.g-feat {
+			flex-direction: column;
+			height: auto;
+		}
+		.g-feat__main {
+			height: 500px;
+		}
+		.g-feat__side {
+			flex-direction: row;
+			height: 250px;
+		}
+		.g-bento-3x4,
+		.g-bento-4x3 {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 
 	@media (max-width: 768px) {
@@ -1275,9 +1342,16 @@
 		height: auto; /* Auto height for dynamic items */
 	}
 	/* Example of making some items span more */
-	.gallery-item-dynamic:nth-child(3n+1) { grid-column: span 2; grid-row: span 2; }
-	.gallery-item-dynamic:nth-child(4n+2) { grid-column: span 1; grid-row: span 1; }
 
+	.gallery-item-dynamic:nth-child(3n+1) {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+
+	.gallery-item-dynamic:nth-child(4n+2) {
+		grid-column: span 1;
+		grid-row: span 1;
+	}
 
 	/* Gallery Template 3: Masonry Layout */
 	.gallery-masonry {
@@ -1387,14 +1461,31 @@
 	}
 
 	/* Responsive adjustments */
+
 	@media (max-width: 992px) {
-		.gallery-section__title { font-size: 2rem; }
-		.gallery-section__subtitle { font-size: 1rem; }
-		.gallery-template-1 h3, .gallery-template-2 h3, .gallery-template-3 h3, .gallery-template-4 h3, .gallery-template-5 h3, .gallery-template-6 h3 { font-size: 1.5rem; }
-
-		.gallery-grid, .gallery-masonry, .gallery-dynamic-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
-		.gallery-item img, .gallery-item-masonry img { height: 180px; }
-
+		.gallery-section__title {
+			font-size: 2rem;
+		}
+		.gallery-section__subtitle {
+			font-size: 1rem;
+		}
+		.gallery-template-1 h3,
+		.gallery-template-2 h3,
+		.gallery-template-3 h3,
+		.gallery-template-4 h3,
+		.gallery-template-5 h3,
+		.gallery-template-6 h3 {
+			font-size: 1.5rem;
+		}
+		.gallery-grid,
+		.gallery-masonry,
+		.gallery-dynamic-grid {
+			grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+		}
+		.gallery-item img,
+		.gallery-item-masonry img {
+			height: 180px;
+		}
 		.gallery-hero {
 			grid-template-columns: minmax(0, 1fr); /* Stack main and thumbnails on smaller screens */
 			grid-template-rows: auto auto;

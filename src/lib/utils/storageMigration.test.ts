@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { STORAGE_PREFIX } from '$lib/config/storage';
+import { STORAGE_PREFIX } from '#lib/config/storage.ts';
 
 /**
  * Міграція ключів без префікса (STORAGE-NAMESPACE-v9 § Крок 4).

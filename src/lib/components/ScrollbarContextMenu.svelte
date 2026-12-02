@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { scrollbar } from '$lib/states/scrollbar.svelte';
-	import { ui } from '$lib/states/ui.svelte';
-	import { SCROLLBAR_MODES, type ScrollbarMode } from '$lib/config/scrollbarModes';
+	import { scrollbar } from '#lib/states/scrollbar.svelte.ts';
+	import { ui } from '#lib/states/ui.svelte.ts';
+	import { SCROLLBAR_MODES, type ScrollbarMode } from '#lib/config/scrollbarModes.ts';
 	import { t } from 'svelte-i18n';
 
 	/**

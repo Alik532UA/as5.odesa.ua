@@ -5,7 +5,7 @@
 	 * першої ж заміни фото, і лайтбокс відкривав би старе — мовчки, бо обидва
 	 * шляхи лишалися б дійсними.
 	 */
-	export const HERO_PHOTO = "/photo/photoForMainPage-08.jpg";
+	export const HERO_PHOTO = "photo/photoForMainPage-08.jpg";
 </script>
 
 <script lang="ts">

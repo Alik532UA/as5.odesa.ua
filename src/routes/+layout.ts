@@ -1,6 +1,6 @@
 import { waitLocale } from 'svelte-i18n';
-import '$lib/i18n';
-import { canonicalUrl } from '$lib/config/site';
+import '#lib/i18n/index.ts';
+import { canonicalUrl } from '#lib/config/site.ts';
 
 export const prerender = true;
 export const ssr = true;

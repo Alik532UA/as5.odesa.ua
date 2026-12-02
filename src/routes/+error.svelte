@@ -2,8 +2,8 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { t } from 'svelte-i18n';
-	import { safeT } from '$lib/i18n/translate';
-	import { errorMessage, errorTitle } from '$lib/i18n/errorText';
+	import { safeT } from '#lib/i18n/translate.ts';
+	import { errorMessage, errorTitle } from '#lib/i18n/errorText.ts';
 
 	/**
 	 * ERROR-HANDLING-v8: `+error.svelte` — мінімум, який має бути завжди.
@@ -22,9 +22,9 @@
 	 * Словники svelte-i18n вантажаться асинхронно, і на 404 сторінці локаль може
 	 * бути ще не готова — тоді `$t` повертає сам ключ. Показувати відвідувачу
 	 * `error.notFound.title` не можна, тому кожен рядок має запасний текст.
-	 * Сама функція — спільна, `$lib/i18n/translate`.
+	 * Сама функція — спільна, `#lib/i18n/translate.ts`.
 	 *
-	 * Самі рядки живуть у `$lib/i18n/errorText`, а не тут: заголовок помилки
+	 * Самі рядки живуть у `#lib/i18n/errorText.ts`, а не тут: заголовок помилки
 	 * потрібен ще й макетові — він єдиний власник `<title>` (SEO-v9 § 4.4).
 	 * Дві копії тих самих ключів розійшлися б на першому ж перекладі.
 	 */
@@ -60,7 +60,7 @@
 
 	Тепер обидва теги ставить лише макет: `page.error` для нього — такий самий
 	стан адреси, як службовий маршрут, і рішення про `noindex` живе в одному
-	місці для обох. Заголовок він бере з `$lib/i18n/errorText` — тієї самої
+	місці для обох. Заголовок він бере з `#lib/i18n/errorText.ts` — тієї самої
 	функції, що й розмітка нижче.
 -->
 <!--

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { EducationalProgram } from '$lib/data/educationalPrograms';
+	import type { EducationalProgram } from '#lib/data/educationalPrograms.ts';
 	import { t } from 'svelte-i18n';
 
 	interface Props {

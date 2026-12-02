@@ -1,7 +1,7 @@
-import { STORAGE_PREFIX } from '$lib/config/storage';
-import { storage } from '$lib/services/storage';
+import { STORAGE_PREFIX } from '#lib/config/storage.ts';
+import { storage } from '#lib/services/storage.ts';
 
-// Реекспорт: префікс переїхав у `$lib/config/storage`, поряд із `getStorageKey`.
+// Реекспорт: префікс переїхав у `#lib/config/storage`, поряд із `getStorageKey`.
 // Місце для константи конфігурації — конфіг, а не утиліта міграції.
 export { STORAGE_PREFIX };
 
@@ -41,7 +41,7 @@ export function migrateStorageKeys() {
 	// Фасад сам не кидає: у приватному режимі й у чужому iframe він віддає null.
 	if (storage.get(DONE_KEY) !== null) return;
 
-	// Єдине місце, якому фасад `$lib/services/storage` не підходить: міграція
+	// Єдине місце, якому фасад `#lib/services/storage.ts` не підходить: міграція
 	// читає ключі БЕЗ префікса, а фасад префікс додає завжди — на те він і є.
 	// Тому тут прямий доступ, але обгорнутий: у приватному режимі й у чужому
 	// iframe кидає вже сам `localStorage`, а міграція виконується на старті —

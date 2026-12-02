@@ -3,9 +3,9 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { t, locale } from 'svelte-i18n';
-	import BetaCheckItem from '$lib/components/beta/BetaCheckItem.svelte';
-	import { betaChecklist } from '$lib/states/betaChecklist.svelte';
-	import { BETA_TABS, checksByCoverage, type BetaTabId } from '$lib/config/beta';
+	import BetaCheckItem from '#lib/components/beta/BetaCheckItem.svelte';
+	import { betaChecklist } from '#lib/states/betaChecklist.svelte.ts';
+	import { BETA_TABS, checksByCoverage, type BetaTabId } from '#lib/config/beta/index.ts';
 
 	/**
 	 * Сторінка чеклиста бета-тестування (BETA-CHECKLIST-v8 § 4).

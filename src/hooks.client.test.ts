@@ -21,7 +21,7 @@ const logError = vi.fn(
   (_error: Error, _context: Record<string, unknown>): string => "err-1",
 );
 const logServiceError = vi.fn();
-vi.mock("$lib/services/errorLogger.svelte", () => ({
+vi.mock("#lib/services/errorLogger.svelte.ts", () => ({
   errorLogger: { logError },
   logService: { error: logServiceError },
 }));
@@ -35,7 +35,10 @@ describe("handleError клієнта", () => {
 
   const call = async (status: number, error: unknown) => {
     const { handleError } = await import("./hooks.client");
-    return handleError({ error, event, status, message: String(status) });
+    if (status === 404) {
+      return handleError({ kind: "framework", error: { status: 404, message: "Not Found" }, event });
+    }
+    return handleError({ kind: "unknown", error, event });
   };
 
   it("404 НЕ потрапляє ні в журнал, ні в лічильник помилок", async () => {

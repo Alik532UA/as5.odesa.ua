@@ -1,29 +1,29 @@
 <script lang="ts">
-	import HeaderSection from '$lib/components/HeaderSection.svelte';
-	import FooterSection from '$lib/components/FooterSection.svelte';
-	import DynamicBackground from '$lib/components/DynamicBackground.svelte';
-	import Seagull from '$lib/components/ui/Seagull.svelte';
-	import '$lib/styles/global.css';
-	import '$lib/i18n';
-	import { browser } from '$app/environment';
+	import HeaderSection from '#lib/components/HeaderSection.svelte';
+	import FooterSection from '#lib/components/FooterSection.svelte';
+	import DynamicBackground from '#lib/components/DynamicBackground.svelte';
+	import Seagull from '#lib/components/ui/Seagull.svelte';
+	import '#lib/styles/global.css';
+	import '#lib/i18n/index.ts';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { asset } from '$app/paths';
 	import { t, locale } from 'svelte-i18n';
-	import ErrorBoundary from '$lib/components/ui/ErrorBoundary.svelte';
-	import ServiceLayer from '$lib/components/ui/ServiceLayer.svelte';
-	import PageScrollbar from '$lib/components/PageScrollbar.svelte';
-	import ScrollbarContextMenu from '$lib/components/ScrollbarContextMenu.svelte';
-	import { ui } from '$lib/states/ui.svelte';
-	import { scrollbar } from '$lib/states/scrollbar.svelte';
-	import { SITE_ROOT, assetUrl, canonicalUrl as canonicalFor, isHiddenRoute } from '$lib/config/site';
-	import { migrateStorageKeys } from '$lib/utils/storageMigration';
-	import { safeT } from '$lib/i18n/translate';
-	import { errorTitle } from '$lib/i18n/errorText';
+	import ErrorBoundary from '#lib/components/ui/ErrorBoundary.svelte';
+	import ServiceLayer from '#lib/components/ui/ServiceLayer.svelte';
+	import PageScrollbar from '#lib/components/PageScrollbar.svelte';
+	import ScrollbarContextMenu from '#lib/components/ScrollbarContextMenu.svelte';
+	import { ui } from '#lib/states/ui.svelte.ts';
+	import { scrollbar } from '#lib/states/scrollbar.svelte.ts';
+	import { SITE_ROOT, assetUrl, canonicalUrl as canonicalFor, isHiddenRoute } from '#lib/config/site.ts';
+	import { migrateStorageKeys } from '#lib/utils/storageMigration.ts';
+	import { safeT } from '#lib/i18n/translate.ts';
+	import { errorTitle } from '#lib/i18n/errorText.ts';
 	import { onMount } from 'svelte';
-	import { trackPageView } from '$lib/services/analytics';
-	import { webVitals } from '$lib/controllers/webVitals.svelte';
+	import { trackPageView } from '#lib/services/analytics.ts';
+	import { webVitals } from '#lib/controllers/webVitals.svelte.ts';
 	import { afterNavigate } from '$app/navigation';
-	import { logService } from '$lib/services/errorLogger.svelte';
+	import { logService } from '#lib/services/errorLogger.svelte.ts';
 
 	let { children, data } = $props();
 
@@ -33,7 +33,11 @@
 	// Fires on the initial load too, so this covers the first view and every
 	// client-side move between pages. trackPageView initialises analytics
 	// itself, so there is no ordering to get wrong against onMount.
-	afterNavigate(() => trackPageView());
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return trackPageView();
+	});
 
 	onMount(() => {
 		const onRejection = (e: PromiseRejectionEvent) =>
@@ -171,7 +175,7 @@
 		}
 	} as const;
 
-	// safeT — спільна функція з `$lib/i18n/translate`: `$t` віддає сам ключ,
+	// safeT — спільна функція з `#lib/i18n/translate`: `$t` віддає сам ключ,
 	// доки словник не приїхав, і в мета-теги під час prerender потрапляв би
 	// `seo.pages.about.title` замість заголовка.
 
@@ -207,7 +211,7 @@
 	/**
 	 * Службові маршрути: `noindex`, без `canonical`, поза sitemap.
 	 *
-	 * Перелік живе в `$lib/config/site` — там, де вся політика адрес
+	 * Перелік живе в `#lib/config/site.ts` — там, де вся політика адрес
 	 * (BETA-CHECKLIST-v8 § 4.1). Доти він лежав тут, у layout, і кожна з трьох
 	 * вимог трималася окремо; тепер одне рішення закриває всі три, а
 	 * `check:build` звіряє їх між собою в зібраному HTML.
@@ -233,12 +237,12 @@
 	const noIndex = $derived(isHidden || isError);
 	const robotsContent = $derived(
 		noIndex
-			? 'noindex, nofollow'
+		? 'noindex, nofollow'
 			: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
 	);
 
 	const seoKey = $derived(routeToSeoKey(page.route.id));
-	const currentLocale = $derived(($locale as string) || 'uk');
+	const currentLocale = $derived($locale as string || 'uk');
 	const activeLang = $derived<SeoLangKey>(currentLocale === 'en' ? 'en' : FALLBACK_LANG);
 	const brandTitle = $derived(safeT($t, 'seo.brandTitle', SEO_FALLBACK[activeLang].brandTitle));
 	const metaTitle = $derived(
@@ -260,7 +264,7 @@
 	 * На сторінці помилки він показує код і причину («404 — Сторінку не
 	 * знайдено»), а не заголовок маршруту, з якого прийшли: адреси такої
 	 * сторінки не існує, і назвати її ім'ям сусідньої означало б збрехати і
-	 * відвідувачу, і краулеру. Текст — із `$lib/i18n/errorText`, тієї самої
+	 * відвідувачу, і краулеру. Текст — із `#lib/i18n/errorText.ts`, тієї самої
 	 * функції, що показує його в розмітці `+error.svelte`.
 	 */
 	const documentTitle = $derived(
@@ -298,7 +302,12 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
+	<link
+		rel="icon"
+		type="image/svg+xml"
+		href={asset('favicon.svg')}
+	/>
+
 	<!-- `noIndex`, а не `isHidden`: сторінка помилки теж не оголошує canonical.
 	     «Не індексуй» і «канонічна адреса ось ця» — суперечливі сигнали, а на
 	     404 canonical указував би на адресу, якої не існує. -->

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { afterNavigate } from '$app/navigation';
-	import { scrollbar } from '$lib/states/scrollbar.svelte';
-	import { ui } from '$lib/states/ui.svelte';
+	import { scrollbar } from '#lib/states/scrollbar.svelte.ts';
+	import { ui } from '#lib/states/ui.svelte.ts';
 	import { Spring } from 'svelte/motion';
 	import { MediaQuery } from 'svelte/reactivity';
 
@@ -133,16 +133,15 @@
 	const width = $derived(REST_WIDTH + (HOVER_WIDTH - REST_WIDTH) * progress.current);
 
 	/** Скільки повзунок мав би займати за поточної висоти сторінки. */
-	const rawThumbHeight = $derived(
-		Math.max((viewportHeight / pageHeight) * viewportHeight, MIN_THUMB)
-	);
+	const rawThumbHeight = $derived(Math.max(viewportHeight / pageHeight * viewportHeight, MIN_THUMB));
+
 	/** Те саме, але доїжджає плавно. */
 	const thumbHeight = $derived(springHeight.current);
 	const thumbTop = $derived.by(() => {
 		if (dragging) return dragThumbTop;
 		const maxScroll = pageHeight - viewportHeight;
 		if (maxScroll <= 0) return 0;
-		return (scrollY / maxScroll) * (viewportHeight - thumbHeight);
+		return scrollY / maxScroll * (viewportHeight - thumbHeight);
 	});
 
 	function measure() {
@@ -159,7 +158,8 @@
 	 * повзунок мав би стару висоту від попередньої сторінки. Пружина згладжує
 	 * перехід, але починати його треба вчасно.
 	 */
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
 		if (enabled) measure();
 	});
 
@@ -167,7 +167,7 @@
 		if (!enabled) return;
 		measure();
 
-		const onScroll = () => (scrollY = window.scrollY);
+		const onScroll = () => scrollY = window.scrollY;
 		window.addEventListener('scroll', onScroll, { passive: true });
 
 		// Висота сторінки змінюється не лише від resize: довантажуються
@@ -197,7 +197,11 @@
 		const wanted = pendingY - trackTop - grabOffset;
 		const clamped = Math.min(Math.max(wanted, 0), maxThumbTop);
 		dragThumbTop = clamped;
-		window.scrollTo({ top: (clamped / maxThumbTop) * (pageHeight - viewportHeight), behavior: 'instant' });
+
+		window.scrollTo({
+			top: clamped / maxThumbTop * (pageHeight - viewportHeight),
+			behavior: 'instant'
+		});
 	}
 
 	/** Рухи миші йдуть частіше за кадри — зайві просто відкидаємо. */
@@ -278,8 +282,8 @@
 	}}
 	onpointerup={endDrag}
 	onpointercancel={endDrag}
-	onpointerleave={() => (pointerInside = false)}
-/>
+	onpointerleave={() => pointerInside = false}
+></svelte:window>
 
 <!-- Умова — `enabled`, а не `visible`: елемент лишається змонтованим, поки
      обрано цей режим, і на сторінці без прокрутки просто виїжджає за край.

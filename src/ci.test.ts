@@ -156,7 +156,7 @@ describe('CI', () => {
  * так само тихо, як крок CI, і з тим самим наслідком.
  */
 describe('prerender як гейт', () => {
-	const config = readFileSync('svelte.config.js', 'utf8');
+	const config = readFileSync('vite.config.ts', 'utf8');
 
 	it('handleHttpError не вимкнено рядком на весь сайт', () => {
 		/*

@@ -1,5 +1,5 @@
-import { browser } from "$app/environment";
-import { onReducedMotionChange, prefersReducedMotion } from "$lib/utils/reducedMotion";
+import { browser } from "$app/env";
+import { onReducedMotionChange, prefersReducedMotion } from "#lib/utils/reducedMotion.ts";
 
 export abstract class CanvasEngine {
 	protected canvas: HTMLCanvasElement | null = null;
@@ -152,9 +152,6 @@ export abstract class CanvasEngine {
 		const rgb = this.hexToRgb(this.color);
 		const primary = `rgba(${rgb}, `;
 
-		return {
-			primary: primary,
-			secondary: primary,
-		};
+		return { primary, secondary: primary };
 	}
 }

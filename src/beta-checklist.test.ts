@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { collectTestIds, testIdExists } from '../vitest/support/testids';
-import { BETA_CHECKS, BETA_TABS, BETA_UNCOVERED_ROUTES, checksByCoverage } from '$lib/config/beta';
-import { HIDDEN_ROUTES } from '$lib/config/site';
+import { BETA_CHECKS, BETA_TABS, BETA_UNCOVERED_ROUTES, checksByCoverage } from '#lib/config/beta/index.ts';
+import { HIDDEN_ROUTES } from '#lib/config/site.ts';
 
 /**
  * Інваріанти чеклиста бета-тестування (BETA-CHECKLIST-v8 § 5).

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { ChevronLeft, ChevronRight, X } from 'lucide-svelte';
 	import { t } from 'svelte-i18n';
-	import { focusTrap } from '$lib/actions/focusTrap';
-	import { galleryGestures } from '$lib/actions/galleryGestures';
+	import { focusTrap } from '#lib/actions/focusTrap.ts';
+	import { galleryGestures } from '#lib/actions/galleryGestures.ts';
 	import GalleryThumbRail from './GalleryThumbRail.svelte';
-	import { acceptsShortcut } from '$lib/services/keyboard';
-	import { browser } from '$app/environment';
+	import { acceptsShortcut } from '#lib/services/keyboard.ts';
+	import { browser } from '$app/env';
 
 	/**
 	 * Портал: переміщує елемент у `document.body`, щоб він вийшов з будь-якого
@@ -89,7 +89,7 @@
 
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown}></svelte:window>
 
 {#if isOpen && images.length > 0}
 	{@const currentImg = images[index] || images[0]}
@@ -130,7 +130,11 @@
 			зараз» — а саме його й ставлять, дивлячись на таку стрічку.
 		-->
 		{#if images.length > 1}
-			<GalleryThumbRail {images} {index} onpick={(i) => (index = i)} />
+			<GalleryThumbRail
+				images={images}
+				index={index}
+				onpick={(i) => index = i}
+			/>
 		{/if}
 
 		<!-- Prev button -->
@@ -283,8 +287,13 @@
 		transform: translateY(-50%) scale(1.1);
 	}
 
-	.lightbox-nav--prev { left: calc(var(--lightbox-rail) + 1.5rem); }
-	.lightbox-nav--next { right: 1.5rem; }
+	.lightbox-nav--prev {
+		left: calc(var(--lightbox-rail) + 1.5rem);
+	}
+
+	.lightbox-nav--next {
+		right: 1.5rem;
+	}
 
 	.lightbox-content {
 		/* Займає все, що лишила стрічка, і центрує зображення САМЕ в цьому

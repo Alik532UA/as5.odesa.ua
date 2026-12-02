@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from 'svelte-i18n';
 	import { asset } from '$app/paths';
-	import PhotoLightbox from '$lib/components/PhotoLightbox.svelte';
+	import PhotoLightbox from '#lib/components/PhotoLightbox.svelte';
 
 	/**
 	 * Світлина розгортається на весь екран (як у сусідньому teatralo4ka).
@@ -20,14 +20,53 @@
 	}
 
 	const galleryImages = $derived([
-		{ src: asset('/photo/photoForAboutPage-01.jpg'), alt: 'School Photo 1', title: $t('about.gallery.edu') },
-		{ src: asset('/photo/photoForAboutPage-03.jpg'), alt: 'School Photo 3', title: $t('about.gallery.musicians') },
-		{ src: asset('/photo/photoForAboutPage-02.jpg'), alt: 'School Photo 2', title: $t('about.gallery.workshop') },
-		{ src: asset('/photo/photoForAboutPage-04.jpg'), alt: 'School Photo 4', title: $t('about.gallery.stage') },
-		{ src: asset('/photo/photoForAboutPage-05.jpg'), alt: 'School Photo 5', title: $t('about.gallery.lesson') },
-		{ src: asset('/photo/photoForAboutPage-06.jpg'), alt: 'School Photo 6', title: $t('about.gallery.talents') },
-		{ src: asset('/photo/photoForAboutPage-07.jpg'), alt: 'School Photo 7', title: $t('about.gallery.festival') },
-		{ src: asset('/photo/photoForAboutPage-08.jpg'), alt: 'School Photo 8', title: $t('about.gallery.event') },
+		{
+			src: asset('photo/photoForAboutPage-01.jpg'),
+			alt: 'School Photo 1',
+			title: $t('about.gallery.edu')
+		},
+
+		{
+			src: asset('photo/photoForAboutPage-03.jpg'),
+			alt: 'School Photo 3',
+			title: $t('about.gallery.musicians')
+		},
+
+		{
+			src: asset('photo/photoForAboutPage-02.jpg'),
+			alt: 'School Photo 2',
+			title: $t('about.gallery.workshop')
+		},
+
+		{
+			src: asset('photo/photoForAboutPage-04.jpg'),
+			alt: 'School Photo 4',
+			title: $t('about.gallery.stage')
+		},
+
+		{
+			src: asset('photo/photoForAboutPage-05.jpg'),
+			alt: 'School Photo 5',
+			title: $t('about.gallery.lesson')
+		},
+
+		{
+			src: asset('photo/photoForAboutPage-06.jpg'),
+			alt: 'School Photo 6',
+			title: $t('about.gallery.talents')
+		},
+
+		{
+			src: asset('photo/photoForAboutPage-07.jpg'),
+			alt: 'School Photo 7',
+			title: $t('about.gallery.festival')
+		},
+
+		{
+			src: asset('photo/photoForAboutPage-08.jpg'),
+			alt: 'School Photo 8',
+			title: $t('about.gallery.event')
+		}
 	]);
 </script>
 
@@ -59,7 +98,7 @@
 	images={galleryImages}
 	currentIndex={lightboxIndex}
 	isOpen={lightboxOpen}
-	onclose={() => (lightboxOpen = false)}
+	onclose={() => lightboxOpen = false}
 />
 
 <style>

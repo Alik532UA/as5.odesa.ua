@@ -2,9 +2,9 @@
 	import { fade } from "svelte/transition";
 	import { X } from "lucide-svelte";
 	import { t } from "svelte-i18n";
-	import { focusTrap } from "$lib/actions/focusTrap";
-	import { PianoState } from "$lib/states/piano.svelte";
-	import { PIANO_KEYS, pianoSoundUrl } from "$lib/config/piano";
+	import { focusTrap } from "#lib/actions/focusTrap.ts";
+	import { PianoState } from "#lib/states/piano.svelte.ts";
+	import { PIANO_KEYS, pianoSoundUrl } from "#lib/config/piano.ts";
 
 	interface Props {
 		isOpen: boolean;
@@ -14,7 +14,7 @@
 	let { isOpen, onClose }: Props = $props();
 
 	// Свій екземпляр на модалку — стан піаніно живе рівно доти, доки воно
-	// відкрите (`$lib/states/piano.svelte.ts`).
+	// відкрите (`#lib/states/piano.svelte.ts`).
 	const piano = new PianoState();
 
 	// Клавіатура — у класі: і розкладка, і захоплення на час відкритої модалки

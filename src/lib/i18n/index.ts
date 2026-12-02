@@ -1,6 +1,6 @@
 import { register, init, getLocaleFromNavigator, locale as i18nLocale } from 'svelte-i18n';
-import { browser } from '$app/environment';
-import { storage } from '$lib/services/storage';
+import { browser } from '$app/env';
+import { storage } from '#lib/services/storage.ts';
 import { DEFAULT_LOCALE, applyDocumentLanguage, matchLocale, resolveLocale } from './locale';
 
 register('uk', () => import('./locales/uk.json'));

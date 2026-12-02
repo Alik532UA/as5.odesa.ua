@@ -4,8 +4,8 @@
 	import { X } from "lucide-svelte";
 	import { t } from "svelte-i18n";
 	import { resolve } from "$app/paths";
-	import { focusTrap } from "$lib/actions/focusTrap";
-	import type { NavItem } from "$lib/config/nav";
+	import { focusTrap } from "#lib/actions/focusTrap.ts";
+	import type { NavItem } from "#lib/config/nav.ts";
 
 	/**
 	 * Мобільне меню на весь екран.
@@ -42,7 +42,7 @@
 	}
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown}></svelte:window>
 
 <!-- `use:focusTrap` + `tabindex="-1"`: `aria-modal="true"` ОБІЦЯЄ читалці, що
      поза меню зараз нічого немає, і без утримання фокусу Tab виходив із нього
@@ -86,7 +86,7 @@
 			{/each}
 			<li>
 				<a
-					href={resolve("/admission")}
+					href={resolve('admission')}
 					class="btn btn-primary mobile-menu__cta"
 					onclick={onClose}
 					data-testid="mobile-nav-admission-link"

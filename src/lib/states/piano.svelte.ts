@@ -1,6 +1,6 @@
 import { SvelteSet } from 'svelte/reactivity';
-import { PIANO_KEYS } from '$lib/config/piano';
-import { captureKeyboard, isTypingTarget } from '$lib/services/keyboard';
+import { PIANO_KEYS } from '#lib/config/piano.ts';
+import { captureKeyboard, isTypingTarget } from '#lib/services/keyboard.ts';
 
 /**
  * Стан віртуального піаніно (SVELTE-CORE-v8 § 2: логіка — у класі-контролері,

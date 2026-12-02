@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ui } from "$lib/states/ui.svelte";
+	import { ui } from "#lib/states/ui.svelte.ts";
 	import { asset } from "$app/paths";
 	import { t } from "svelte-i18n";
 
@@ -11,7 +11,10 @@
 	};
 
 	const d = $derived(dimensions[size]);
-	const logoSrc = $derived(ui.theme === 'dark' ? asset('/svg/ods-as5-logo-full-inverted.svg') : asset('/svg/ods-as5-logo-full.svg'));
+
+	const logoSrc = $derived(ui.theme === 'dark'
+		? asset('svg/ods-as5-logo-full-inverted.svg')
+		: asset('svg/ods-as5-logo-full.svg'));
 </script>
 
 <!--

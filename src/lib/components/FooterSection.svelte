@@ -9,7 +9,7 @@
 	import FacebookIcon from "./icons/FacebookIcon.svelte";
 	import InstagramIcon from "./icons/InstagramIcon.svelte";
 	import { t, locale } from "svelte-i18n";
-	import { siblingUrl } from "$lib/siblings";
+	import { siblingUrl } from "#lib/siblings.ts";
 
 	let isPianoOpen = $state(false);
 

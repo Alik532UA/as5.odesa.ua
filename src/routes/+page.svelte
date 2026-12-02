@@ -1,19 +1,48 @@
 <script lang="ts">
-	import HeroSection, { HERO_PHOTO } from '$lib/components/HeroSection.svelte';
-	import DepartmentsSection from '$lib/components/DepartmentsSection.svelte';
-	import WaveBackground from '$lib/components/WaveBackground.svelte';
-	import ErrorBoundary from '$lib/components/ui/ErrorBoundary.svelte';
+	import HeroSection, { HERO_PHOTO } from '#lib/components/HeroSection.svelte';
+	import DepartmentsSection from '#lib/components/DepartmentsSection.svelte';
+	import WaveBackground from '#lib/components/WaveBackground.svelte';
+	import ErrorBoundary from '#lib/components/ui/ErrorBoundary.svelte';
 	import { t } from 'svelte-i18n';
 	import { asset } from '$app/paths';
-	import PhotoLightbox from '$lib/components/PhotoLightbox.svelte';
+	import PhotoLightbox from '#lib/components/PhotoLightbox.svelte';
 
 	const galleryImages = $derived([
-		{ src: asset('/photo/photoForMainPage-01.jpg'), alt: 'School Life 1', title: $t('gallery.items.process') },
-		{ src: asset('/photo/photoForMainPage-03.jpg'), alt: 'School Life 2', title: $t('gallery.items.talents') },
-		{ src: asset('/photo/photoForMainPage-04.jpg'), alt: 'School Life 3', title: $t('gallery.items.atmosphere') },
-		{ src: asset('/photo/photoForMainPage-06.jpg'), alt: 'School Life 4', title: $t('gallery.items.evenings') },
-		{ src: asset('/photo/photoForMainPage-07.jpg'), alt: 'School Life 5', title: $t('gallery.items.virtuosos') },
-		{ src: asset('/photo/photoForMainPage-02.jpg'), alt: 'School Life 6', title: $t('gallery.items.harmony') },
+		{
+			src: asset('photo/photoForMainPage-01.jpg'),
+			alt: 'School Life 1',
+			title: $t('gallery.items.process')
+		},
+
+		{
+			src: asset('photo/photoForMainPage-03.jpg'),
+			alt: 'School Life 2',
+			title: $t('gallery.items.talents')
+		},
+
+		{
+			src: asset('photo/photoForMainPage-04.jpg'),
+			alt: 'School Life 3',
+			title: $t('gallery.items.atmosphere')
+		},
+
+		{
+			src: asset('photo/photoForMainPage-06.jpg'),
+			alt: 'School Life 4',
+			title: $t('gallery.items.evenings')
+		},
+
+		{
+			src: asset('photo/photoForMainPage-07.jpg'),
+			alt: 'School Life 5',
+			title: $t('gallery.items.virtuosos')
+		},
+
+		{
+			src: asset('photo/photoForMainPage-02.jpg'),
+			alt: 'School Life 6',
+			title: $t('gallery.items.harmony')
+		}
 	]);
 
 	/**
@@ -110,7 +139,7 @@
 	images={lightboxImages}
 	currentIndex={lightboxIndex}
 	isOpen={lightboxOpen}
-	onclose={() => (lightboxOpen = false)}
+	onclose={() => lightboxOpen = false}
 />
 
 <style>

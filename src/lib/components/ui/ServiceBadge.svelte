@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { onDestroy } from 'svelte';
 	import { Bug, Check, Copy, EyeOff, Trash2 } from 'lucide-svelte';
-	import { debugMode } from '$lib/services/debugMode.svelte';
-	import { errorLogger } from '$lib/services/errorLogger.svelte';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
+	import { errorLogger } from '#lib/services/errorLogger.svelte.ts';
 	import ErrorLogModal from './ErrorLogModal.svelte';
 
 	/**
@@ -35,8 +35,8 @@
 			await navigator.clipboard.writeText(report);
 			fallbackReport = null;
 			copied = true;
-			copyTimer = setTimeout(() => (copied = false), 1500);
-		} catch (error) {
+			copyTimer = setTimeout(() => copied = false, 1500);
+		} catch(error) {
 			errorLogger.warn('ServiceBadge', 'не вдалося скопіювати звіт', error);
 			fallbackReport = report;
 		}
@@ -68,7 +68,10 @@
 	}
 </script>
 
-<svelte:window onclick={handleWindowClick} onkeydown={handleWindowKeydown} />
+<svelte:window
+	onclick={handleWindowClick}
+	onkeydown={handleWindowKeydown}
+></svelte:window>
 
 {#if fallbackReport}
 	<textarea
@@ -136,7 +139,7 @@
 			class="badge"
 			class:badge--has-errors={errorLogger.errorCount > 0}
 			class:badge--copied={copied}
-			onclick={() => (menuOpen = !menuOpen)}
+			onclick={() => menuOpen = !menuOpen}
 			oncontextmenu={(e) => {
 				e.preventDefault();
 				menuOpen = true;
@@ -160,7 +163,10 @@
 	</div>
 {/if}
 
-<ErrorLogModal isOpen={modalOpen} onclose={() => (modalOpen = false)} />
+<ErrorLogModal
+	isOpen={modalOpen}
+	onclose={() => modalOpen = false}
+/>
 
 <style>
 	.service-badge-wrapper {

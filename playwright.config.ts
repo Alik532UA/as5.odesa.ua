@@ -57,7 +57,7 @@ export default defineConfig({
 		 * а не на зменшену тривалість. Достовірність заміру тримає та умова, а
 		 * не цей рядок.
 		 */
-		reducedMotion: 'reduce'
+		contextOptions: { reducedMotion: 'reduce' }
 	},
 	/*
 	 * `identity` — сетап-проєкт, від якого залежить усе інше

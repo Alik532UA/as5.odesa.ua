@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { EducationalProgram } from '$lib/data/educationalPrograms';
+	import type { EducationalProgram } from '#lib/data/educationalPrograms.ts';
 	import CurriculumTable from './CurriculumTable.svelte';
-	import { asset } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { t, locale } from 'svelte-i18n';
 	import { FileText, Download, ExternalLink, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-svelte';
 
@@ -60,7 +60,7 @@
 	<!-- Action Toolbar -->
 	<div class="program-card__actions" data-testid="program-actions-toolbar-{program.id}">
 		<a
-			href={asset(program.pdfUrl)}
+			href="{resolve('/')}{program.pdfUrl.replace(/^\//, '')}"
 			download
 			class="btn-doc btn-doc--primary touch-target"
 			data-testid="program-download-pdf-link-{program.id}"
@@ -70,7 +70,7 @@
 		</a>
 
 		<a
-			href={asset(program.pdfUrl)}
+			href="{resolve('/')}{program.pdfUrl.replace(/^\//, '')}"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="btn-doc btn-doc--outline touch-target"

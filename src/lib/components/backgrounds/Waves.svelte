@@ -2,10 +2,10 @@
 	import { onMount } from "svelte";
 	import { WavesEngine } from "./engine/WavesEngine";
 
-	let { theme = "light", color = "#0071e3" } = $props<{
+	let { theme = "light", color = "#0071e3" }: {
 		theme?: "light" | "dark";
 		color?: string;
-	}>();
+	} = $props();
 
 	let canvas: HTMLCanvasElement;
 	let engine: WavesEngine;

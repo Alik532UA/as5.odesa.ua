@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import { onDestroy } from 'svelte';
 	import { get } from 'svelte/store';
 	import { locale } from 'svelte-i18n';
-	import { ui } from '$lib/states/ui.svelte';
-	import { acceptsShortcut } from '$lib/services/keyboard';
-	import { createKeySequence } from '$lib/services/keySequence';
-	import { debugMode } from '$lib/services/debugMode.svelte';
-	import { errorLogger } from '$lib/services/errorLogger.svelte';
-	import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from '$lib/services/resetService';
+	import { ui } from '#lib/states/ui.svelte.ts';
+	import { acceptsShortcut } from '#lib/services/keyboard.ts';
+	import { createKeySequence } from '#lib/services/keySequence.ts';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
+	import { errorLogger } from '#lib/services/errorLogger.svelte.ts';
+	import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from '#lib/services/resetService.ts';
 	import ServiceBadge from './ServiceBadge.svelte';
 
 	/**
@@ -121,19 +121,16 @@
 		if (event.code === 'Escape' && (ui.isSettingsOpen || ui.isMenuOpen)) {
 			ui.closeSettings();
 			ui.closeMenu();
-		} else if (event.code === 'KeyT') ui.setTheme(ui.theme === 'light' ? 'dark' : 'light');
-		// `get(locale)`, а не `$locale`: підписка тут не потрібна — значення читається
+		} else if (event.code === 'KeyT') ui.setTheme(ui.theme === 'light' ? 'dark' : 'light'); else // `get(locale)`, а не `$locale`: підписка тут не потрібна — значення читається
 		// в момент натискання, і `$`-форма змусила б компонент перемальовуватися на
 		// кожну зміну мови заради обробника, який нічого не малює.
-		else if (event.code === 'KeyL') ui.setLanguage(get(locale) === 'uk' ? 'en' : 'uk');
-		else if (event.code === 'KeyB') cycleBackground();
-		else return;
+		if (event.code === 'KeyL') ui.setLanguage(get(locale) === 'uk' ? 'en' : 'uk'); else if (event.code === 'KeyB') cycleBackground(); else return;
 
 		// `preventDefault` лише після того, як дія відбулася (HOTKEYS-v8 § 2.4).
 		event.preventDefault();
 	}
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown}></svelte:window>
 
 <ServiceBadge />

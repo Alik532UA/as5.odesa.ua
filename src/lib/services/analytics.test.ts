@@ -40,7 +40,7 @@ async function freshAnalytics(
 	}
 ) {
 	vi.resetModules();
-	vi.doMock('$app/environment', () => env);
+	vi.doMock('$app/env', () => env);
 	vi.stubGlobal('navigator', { userAgent: 'test', webdriver: false, ...navigatorStub });
 	Object.defineProperty(window, 'location', {
 		value: { ...locationStub },
@@ -65,7 +65,7 @@ async function freshAnalytics(
 afterEach(() => {
 	vi.unstubAllGlobals();
 	vi.restoreAllMocks();
-	vi.doUnmock('$app/environment');
+	vi.doUnmock('$app/env');
 });
 
 describe('аналітика мовчить там, де мусить (§ 2.1, § 4.2)', () => {

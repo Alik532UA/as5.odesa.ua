@@ -1,5 +1,5 @@
-import { STORAGE_PREFIX } from '$lib/config/storage';
-import { siteRootFor } from '$lib/config/site';
+import { STORAGE_PREFIX } from '#lib/config/storage.ts';
+import { siteRootFor } from '#lib/config/site.ts';
 import { storage } from './storage';
 
 /**

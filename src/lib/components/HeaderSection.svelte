@@ -4,18 +4,18 @@
 	import MobileMenu from "./MobileMenu.svelte";
 	import SettingsIcon from "./icons/SettingsIcon.svelte";
 	import { Menu } from "lucide-svelte";
-	import { ui } from "$lib/states/ui.svelte";
+	import { ui } from "#lib/states/ui.svelte.ts";
 	import { t } from "svelte-i18n";
 	import { page } from "$app/state";
 	import { resolve } from "$app/paths";
-	import { NAV_ITEMS } from "$lib/config/nav";
+	import { NAV_ITEMS } from "#lib/config/nav.ts";
 
 	let scrolled = $state(false);
 	// Стан випадайки живе в `ui` разом із мобільним меню: вони взаємно виключні, і
 	// це правило тепер в одному місці, а не в `$effect`, який стежив за двома полями.
 	let settingsRef: HTMLDivElement | null = $state(null);
 
-	// Самі пункти — у `$lib/config/nav`. Тут лишається лише переклад підпису:
+	// Самі пункти — у `#lib/config/nav.ts`. Тут лишається лише переклад підпису:
 	// він мовний і мусить перемальовуватися при зміні мови.
 	const navItems = $derived(NAV_ITEMS.map((item) => ({ ...item, label: $t(item.labelKey) })));
 
@@ -82,18 +82,26 @@
 		</nav>
 
 		<a
-			href={resolve("/admission")}
+			href={resolve('admission')}
 			class="btn btn-outline header__cta"
 			id="header-cta"
 			data-testid="header-admission-btn"
-		>
-			{$t("nav.admission")}
-		</a>
+		>{$t("nav.admission")}</a>
 
-		<div class="header__settings" class:open={ui.isSettingsOpen} bind:this={settingsRef} data-testid="header-settings-container">
-			<button class="header__settings-btn touch-target" aria-label={$t("a11y.settings")} onclick={ui.toggleSettings} aria-expanded={ui.isSettingsOpen} data-testid="header-settings-btn">
-				<SettingsIcon size={24} />
-			</button>
+		<div
+			class="header__settings"
+			class:open={ui.isSettingsOpen}
+			bind:this={settingsRef}
+			data-testid="header-settings-container"
+		>
+			<button
+				class="header__settings-btn touch-target"
+				aria-label={$t("a11y.settings")}
+				onclick={ui.toggleSettings}
+				aria-expanded={ui.isSettingsOpen}
+				data-testid="header-settings-btn"
+			><SettingsIcon size={24} /></button>
+
 			<SettingsPanel isOpen={ui.isSettingsOpen} />
 		</div>
 
@@ -109,7 +117,12 @@
 	</div>
 
 	{#if ui.isMenuOpen}
-		<MobileMenu items={navItems} {isActive} {scrolled} onClose={ui.closeMenu} />
+		<MobileMenu
+			items={navItems}
+			isActive={isActive}
+			scrolled={scrolled}
+			onClose={ui.closeMenu}
+		/>
 	{/if}
 </header>
 

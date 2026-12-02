@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { EDUCATIONAL_PROGRAMS, type EducationalProgram } from '$lib/data/educationalPrograms';
-	import ProgramCard from '$lib/components/documents/ProgramCard.svelte';
-	import StampModal from '$lib/components/documents/StampModal.svelte';
+	import { EDUCATIONAL_PROGRAMS, type EducationalProgram } from '#lib/data/educationalPrograms.ts';
+	import ProgramCard from '#lib/components/documents/ProgramCard.svelte';
+	import StampModal from '#lib/components/documents/StampModal.svelte';
 	import { t, locale } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
 	import { BookOpen, ShieldCheck, FileCheck, ArrowRight } from 'lucide-svelte';
@@ -10,10 +10,7 @@
 	let selectedStampProgram: EducationalProgram | null = $state(null);
 
 	const isUk = $derived($locale !== 'en');
-
-	const displayedPrograms = $derived(
-		EDUCATIONAL_PROGRAMS.filter((p) => (activeTab === 'current' ? p.isCurrent : !p.isCurrent))
-	);
+	const displayedPrograms = $derived(EDUCATIONAL_PROGRAMS.filter((p) => activeTab === 'current' ? p.isCurrent : !p.isCurrent));
 
 	function openStamp(program: EducationalProgram) {
 		selectedStampProgram = program;
@@ -24,18 +21,35 @@
 	}
 </script>
 
-<section class="page-content container" style="padding: 160px 24px 6rem;" data-testid="documents-page-section">
-	<header class="docs-hero" data-testid="documents-page-header">
-		<h1 class="docs-hero__title" data-testid="documents-page-title">{$t('documents.title')}</h1>
-		<p class="docs-hero__subtitle" data-testid="documents-page-subtitle-text">{$t('documents.subtitle')}</p>
+<section
+	class="page-content container"
+	style="padding: 160px 24px 6rem;"
+	data-testid="documents-page-section"
+>
+	<header
+		class="docs-hero"
+		data-testid="documents-page-header"
+	>
+		<h1
+			class="docs-hero__title"
+			data-testid="documents-page-title"
+		>{$t('documents.title')}</h1>
 
-		<div class="docs-legal-banner" data-testid="documents-legal-banner">
-			<div class="docs-legal-banner__icon" aria-hidden="true">
-				<ShieldCheck size={26} />
-			</div>
-			<p class="docs-legal-banner__text" data-testid="documents-legal-text">
-				{$t('documents.legalNotice')}
-			</p>
+		<p
+			class="docs-hero__subtitle"
+			data-testid="documents-page-subtitle-text"
+		>{$t('documents.subtitle')}</p>
+
+		<div
+			class="docs-legal-banner"
+			data-testid="documents-legal-banner"
+		>
+			<div class="docs-legal-banner__icon" aria-hidden="true"><ShieldCheck size={26} /></div>
+
+			<p
+				class="docs-legal-banner__text"
+				data-testid="documents-legal-text"
+			>{$t('documents.legalNotice')}</p>
 		</div>
 	</header>
 
@@ -56,7 +70,7 @@
 					aria-selected={activeTab === 'current'}
 					class="docs-tab touch-target"
 					class:active={activeTab === 'current'}
-					onclick={() => (activeTab = 'current')}
+					onclick={() => activeTab = 'current'}
 					data-testid="documents-tab-current"
 				>
 					{$t('documents.tabCurrent')}
@@ -67,7 +81,7 @@
 					aria-selected={activeTab === 'archive'}
 					class="docs-tab touch-target"
 					class:active={activeTab === 'archive'}
-					onclick={() => (activeTab = 'archive')}
+					onclick={() => activeTab = 'archive'}
 					data-testid="documents-tab-archive"
 				>
 					{$t('documents.tabArchive')}
@@ -78,7 +92,7 @@
 		<!-- Programs List -->
 		<div class="programs-list" data-testid="documents-programs-list">
 			{#each displayedPrograms as program (program.id)}
-				<ProgramCard {program} onOpenStamp={openStamp} />
+				<ProgramCard program={program} onOpenStamp={openStamp} />
 			{/each}
 		</div>
 	</section>
@@ -98,7 +112,7 @@
 					<p class="info-card__desc" data-testid="documents-admission-desc-text">{$t('documents.admissionDesc')}</p>
 				</div>
 				<a
-					href={resolve('/admission')}
+					href={resolve('admission')}
 					class="btn-info touch-target"
 					data-testid="documents-admission-link"
 				>
@@ -126,7 +140,11 @@
 	isOpen={selectedStampProgram !== null}
 	onClose={closeStamp}
 	stampUrl={selectedStampProgram?.stampScanUrl ?? ''}
-	title={selectedStampProgram ? (isUk ? selectedStampProgram.title.uk : selectedStampProgram.title.en) : ''}
+	title={selectedStampProgram
+		? isUk
+			? selectedStampProgram.title.uk
+			: selectedStampProgram.title.en
+		: ''}
 	downloadPdfUrl={selectedStampProgram?.pdfUrl ?? ''}
 />
 

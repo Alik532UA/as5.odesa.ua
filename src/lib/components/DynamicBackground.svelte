@@ -4,11 +4,11 @@
 	import FloatingShapes from "./backgrounds/FloatingShapes.svelte";
 	import { onMount } from "svelte";
 
-	let { backgroundType = 0, theme = "light", enabled = false } = $props<{
+	let { backgroundType = 0, theme = "light", enabled = false }: {
 		backgroundType?: 0 | 1 | 2 | 3;
 		theme?: "light" | "dark";
 		enabled?: boolean;
-	}>();
+	} = $props();
 
 	// Значення до гідратації: далі `onMount` міняє його на виміряні пікселі.
 	// `dvh`, бо саме цей рядок їде в prerendered HTML і живе перший кадр.

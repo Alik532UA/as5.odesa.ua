@@ -474,9 +474,9 @@ E2E живуть у кореневому `tests/` — **7** файлів, теж
 | `svelte/require-each-key`              | 0     | `error` | 2026-08-19 |
 | `@typescript-eslint/no-unused-vars`    | 0     | `error` | 2026-08-19 |
 | `@typescript-eslint/no-explicit-any`   | 0     | `error` | 2026-08-19 |
-| `svelte/no-navigation-without-resolve` | 5     | `warn`  | 2026-08-20 |
+| `svelte/no-navigation-without-resolve` | 0     | `warn`  | 2026-12-02 |
 
-Разом 5 попереджень, 0 помилок (`npm run lint 2>&1 | grep "^✖"`).
+Разом 0 попереджень, 0 помилок (`npm run lint 2>&1 | grep "^✖"`).
 
 Три правила підняті з `warn` у `error` саме тому, що дійшли до нуля: на нулі
 `warn` дозволяє першому ж новому порушенню тихо повернути борг, а `error`
@@ -517,9 +517,12 @@ E2E живуть у кореневому `tests/` — **7** файлів, теж
 
 | Файл                                      | SLOC | Межа | Було 2026-08-16 |
 | ----------------------------------------- | ---- | ---- | --------------- |
-| `src/routes/test/+page.svelte`            | 1280 | 400  | 1435            |
+| `src/routes/test/+page.svelte`            | 1358 | 400  | 1435            |
 | `src/lib/components/FooterSection.svelte` | 335  | 300  | 401             |
 | `src/lib/components/ui/ErrorLogModal.svelte` | 530  | 300  | 530             |
+| `src/lib/components/HeaderSection.svelte` | 303 | 300 | 303 |
+| `src/lib/components/ui/ServiceBadge.svelte` | 305 | 300 | 305 |
+| `src/routes/+layout.svelte` | 304 | 300 | 304 |
 
 Підвал схуд так само 2026-08-28: 355 → 335. Розділення завів сам інваріант —
 правило WCAG про розмір цілі не вміщалося у файл за межею, і замість того, щоб

@@ -50,9 +50,9 @@ describe('рядок цього сайту в таблиці сусідів', ()
 	 * робив (`config/site.ts`, докблок про подвійну базу).
 	 */
 	it('несе порожню базу, як і конфіг збірки', () => {
-		const config = readFileSync('svelte.config.js', 'utf8');
-		const declared = /^\s*base: "([^"]*)"/m.exec(config)?.[1];
-		expect(declared, 'svelte.config.js більше не оголошує базу').toBeDefined();
+		const config = readFileSync('vite.config.ts', 'utf8');
+		const declared = /^\s*base:\s*['"]([^'"]*)['"]/m.exec(config)?.[1];
+		expect(declared, 'vite.config.ts більше не оголошує базу').toBeDefined();
 		expect(ROW.base).toBe(declared);
 	});
 

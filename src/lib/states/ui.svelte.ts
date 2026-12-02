@@ -1,6 +1,6 @@
 import { locale } from 'svelte-i18n';
-import { storage } from '$lib/services/storage';
-import { isScrollbarMode, type ScrollbarMode } from '$lib/config/scrollbarModes';
+import { storage } from '#lib/services/storage.ts';
+import { isScrollbarMode, type ScrollbarMode } from '#lib/config/scrollbarModes.ts';
 
 /** Реекспорт для наявних імпортерів: тип живе в конфігу. */
 export type { ScrollbarMode };

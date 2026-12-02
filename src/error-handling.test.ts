@@ -9,7 +9,7 @@ import {
 	NetworkError,
 	AuthError,
 	errorToMessageKey
-} from '$lib/errors';
+} from '#lib/errors/index.ts';
 
 const ROOT = process.cwd();
 

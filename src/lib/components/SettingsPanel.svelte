@@ -1,7 +1,7 @@
 <script lang="ts">
 	import DebugSettingsDropdown from "./DebugSettingsDropdown.svelte";
-	import { anchoredPanel } from "$lib/actions/anchoredPanel";
-	import { ui } from "$lib/states/ui.svelte";
+	import { anchoredPanel } from "#lib/actions/anchoredPanel.ts";
+	import { ui } from "#lib/states/ui.svelte.ts";
 	import { t, locale } from "svelte-i18n";
 
 	/**
@@ -30,7 +30,7 @@
 	 * Тепер позиціонується сам контейнер, а картки лежать у ньому потоком. Разом
 	 * із `max-height` це й робить стек досяжним на короткому вікні: 544 px панелі
 	 * не вміщаються в телефон у ландшафті ЖОДНИМ розміщенням — їх можна лише
-	 * прокрутити (FLUID-SIZING-v8 § 4 і § 5, `$lib/actions/anchoredPanel`).
+	 * прокрутити (FLUID-SIZING-v8 § 4 і § 5, `#lib/actions/anchoredPanel.ts`).
 	 */
 	let { isOpen = false }: { isOpen?: boolean } = $props();
 

@@ -68,7 +68,12 @@ describe('залежності', () => {
 		expect(declared, 'engines.node не вказано').toBeTruthy();
 
 		const workflow = readFileSync(join(ROOT, '.github/workflows/deploy.yml'), 'utf8');
-		const ciNode = workflow.match(/node-version:\s*'?(\d+)/)?.[1];
+		const explicitNode = workflow.match(/node-version:\s*'?(\d+)/)?.[1];
+		const usesNvmrc = /node-version-file:\s*\.nvmrc/.test(workflow);
+		const nvmrcNode = existsSync(join(ROOT, '.nvmrc'))
+			? readFileSync(join(ROOT, '.nvmrc'), 'utf8').trim().match(/(\d+)/)?.[1]
+			: undefined;
+		const ciNode = explicitNode ?? (usesNvmrc ? nvmrcNode : undefined);
 		expect(ciNode, 'у workflow не знайдено node-version').toBeTruthy();
 
 		const minimum = declared!.match(/(\d+)/)?.[1];
@@ -108,7 +113,6 @@ describe('залежності', () => {
 			// залежність невживаною одразу після появи гейта axe: помилка не в
 			// залежності, а в тому, що перевірка дивилася не всюди.
 			...walk(join(ROOT, 'tests'), (n) => /\.(ts|js)$/.test(n)),
-			join(ROOT, 'svelte.config.js'),
 			join(ROOT, 'vite.config.ts'),
 			join(ROOT, 'vitest.config.ts'),
 			join(ROOT, 'playwright.config.ts'),

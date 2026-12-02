@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import { STORAGE_PREFIX, getStorageKey } from '$lib/config/storage';
+import { browser } from '$app/env';
+import { STORAGE_PREFIX, getStorageKey } from '#lib/config/storage.ts';
 
 /**
  * Фасад над `localStorage` (STORAGE-NAMESPACE-v8).

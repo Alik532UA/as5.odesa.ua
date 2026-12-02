@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STORAGE_PREFIX } from '$lib/config/storage';
+import { STORAGE_PREFIX } from '#lib/config/storage.ts';
 import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from './resetService';
 
 /**

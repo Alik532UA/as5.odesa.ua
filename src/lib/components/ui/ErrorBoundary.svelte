@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { t } from 'svelte-i18n';
-	import { safeT } from '$lib/i18n/translate';
-	import { errorLogger } from '$lib/services/errorLogger.svelte';
+	import { safeT } from '#lib/i18n/translate.ts';
+	import { errorLogger } from '#lib/services/errorLogger.svelte.ts';
 
 	/**
 	 * Межа помилок рендеру (ERROR-HANDLING-v8 § 2.3).

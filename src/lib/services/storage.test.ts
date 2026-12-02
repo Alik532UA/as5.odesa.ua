@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { storage } from './storage';
-import { STORAGE_PREFIX } from '$lib/config/storage';
+import { STORAGE_PREFIX } from '#lib/config/storage.ts';
 
 /** Мінімальне сховище в пам'яті — обходить особливості localStorage у jsdom. */
 function makeMemoryStorage(overrides: Partial<Storage> = {}): Storage {
@@ -182,13 +182,13 @@ describe('фасад під prerender (browser === false)', () => {
 	async function ssrStorage() {
 		vi.resetModules();
 		touched = [];
-		vi.doMock('$app/environment', () => ({ browser: false, dev: false, building: true }));
+		vi.doMock('$app/env', () => ({ browser: false, dev: false, building: true }));
 		vi.stubGlobal('localStorage', nodeStub());
 		return (await import('./storage')).storage;
 	}
 
 	afterEach(() => {
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('$app/env');
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 	});

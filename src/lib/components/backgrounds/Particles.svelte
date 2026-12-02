@@ -2,10 +2,10 @@
 	import { onMount } from "svelte";
 	import { ParticlesEngine } from "./engine/ParticlesEngine";
 
-	let { theme = "light", color = "#0071e3" } = $props<{
+	let { theme = "light", color = "#0071e3" }: {
 		theme?: "light" | "dark";
 		color?: string;
-	}>();
+	} = $props();
 
 	let canvas: HTMLCanvasElement;
 	let engine: ParticlesEngine;

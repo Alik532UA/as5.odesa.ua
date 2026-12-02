@@ -1,6 +1,6 @@
 import { SvelteMap } from 'svelte/reactivity';
-import { storage } from '$lib/services/storage';
-import { BETA_CHECKS, BETA_TABS, type BetaCheck, type BetaTabId, type Mark, type Vote } from '$lib/config/beta';
+import { storage } from '#lib/services/storage.ts';
+import { BETA_CHECKS, BETA_TABS, type BetaCheck, type BetaTabId, type Mark, type Vote } from '#lib/config/beta/index.ts';
 
 /** Один ключ на весь чеклист: позначок десятки, а фасад додає префікс проєкту. */
 const STORAGE_KEY = 'betaChecklist';

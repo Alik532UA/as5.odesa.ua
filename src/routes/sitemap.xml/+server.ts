@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { SITE_ROOT } from '$lib/config/site';
+import { SITE_ROOT } from '#lib/config/site.ts';
 
 /**
  * `robots.txt` рекламує цю адресу, а в `build/` файлу не було.

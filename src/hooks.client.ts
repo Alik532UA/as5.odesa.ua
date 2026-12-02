@@ -1,6 +1,6 @@
-import type { HandleClientError } from "@sveltejs/kit";
-import { errorLogger, logService } from "$lib/services/errorLogger.svelte";
-import { errorToMessageKey } from "$lib/errors";
+import type { HandleClientError } from "@sveltejs/kit/hooks";
+import { errorLogger, logService } from "#lib/services/errorLogger.svelte.ts";
+import { errorToMessageKey } from "#lib/errors/index.ts";
 
 /**
  * Неперехоплені помилки клієнта (ERROR-HANDLING-v8 § 2.4).
@@ -19,8 +19,8 @@ import { errorToMessageKey } from "$lib/errors";
  * імітувати трекінг, а не мати його. Збір звітів робить `errorLogger` і кнопка
  * копіювання на службовому таблі.
  */
-export const handleError: HandleClientError = ({ error, event, status }) => {
-  if (status === 404) return;
+export const handleError: HandleClientError = ({ error, event, kind }) => {
+  if (kind === "framework" && error.status === 404) return;
 
   const normalized = error instanceof Error ? error : new Error(String(error));
   const key = errorToMessageKey(error);

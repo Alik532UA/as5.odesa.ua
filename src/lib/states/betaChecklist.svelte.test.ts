@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { STORAGE_PREFIX } from '$lib/config/storage';
-import { BETA_CHECKS } from '$lib/config/beta';
+import { STORAGE_PREFIX } from '#lib/config/storage.ts';
+import { BETA_CHECKS } from '#lib/config/beta/index.ts';
 
 /**
  * Позначка чеклиста несе версію збірки (BETA-CHECKLIST-v9 § 3.1,
