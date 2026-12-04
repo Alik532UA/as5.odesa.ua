@@ -27,7 +27,7 @@
 | Порт dev-сервера                       | 5193 (`as5-dev` у `.claude/launch.json` кореня GitHub)                                     |
 | Спільний origin з іншими застосунками? | **так** для запасної адреси (`alik532ua.github.io`); власний домен ексклюзивний            |
 | PROJECT_PREFIX                         | `as5.odesa.ua_`                                                                            |
-| Префікс dev-середовища                 | не застосовується (окремого dev-деплою немає)                                              |
+| Префікс dev-середовища                 | `as5.odesa.ua-dev_` (Vite development / `VITE_ENV`)                                        |
 | Версії                                 | Svelte 5.56.9, SvelteKit 2.70.2, svelte-i18n 4.0.1, zod 4.3.6, vitest 3.2.7, eslint 10.8.1 |
 
 ### Переїзд на власний домен (2026-08-15) — завершений
@@ -99,7 +99,7 @@
 | `A11Y-STATIC-ICON-LABEL`                                               | ім'я кнопки-іконки міряв лише axe, тобто лише те, що на екрані після `goto()`; гілок `{#if}` і закритих модалок він не бачить                                                    | `src/a11y-static.test.ts` — скан усіх `.svelte`: елемент без тексту має ім'я, і ім'я приходить виразом, а не літералом                                    |
 | `DBG-HARD-RESET` (CRITICAL)                                            | `resetService.ts` написаний ретельно й не перевірявся нічим: жодного тесту на межі, за якими він стирає ЛИШЕ своє                                                                | `src/lib/services/resetService.test.ts` — підставні сховище, `caches` і `getRegistrations` із сусідськими записами                                        |
 | `BETA-VERSION-STAMP`, `BETA-REPORT-FALLBACK`                           | обидва правила канон перевіряє «юніт-тестом сервісу прогресу», а `betaChecklist.svelte.ts` не мав тестів: перевірявся лише ВМІСТ чеклиста                                        | `src/lib/states/betaChecklist.svelte.test.ts` — версія позначки, поступ, звіт і запасний шлях буфера обміну                                               |
-| STORAGE-NAMESPACE § Крок 4                                             | міграція легасі-ключів не мала позначки «виконано» і запускалася на КОЖНОМУ завантаженні: ключ без префікса, який сусід по origin пише зараз, копіювався нам і видалявся в нього | позначка `__migrated` через фасад + `src/lib/utils/storageMigration.test.ts`                                                                              |
+| STORAGE-NAMESPACE § Крок 4                                             | міграція легасі-ключів не мала позначки «виконано» і запускалася на КОЖНОМУ завантаженні: ключ без префікса, який сусід по origin пише зараз, копіювався нам і видалявся в нього | one-time copy-only міграція неоднозначних ключів; джерела лишаються недоторканими; `src/lib/utils/storageMigration.test.ts`                                  |
 | OBSERVABILITY § 2.1 (RUM)                                              | `webVitals.svelte.ts` збирав CLS/INP/LCP без жодного тесту, а неправильно порахована метрика лишається числом правильного порядку — тобто не падає й не викликає підозри         | `src/lib/controllers/webVitals.svelte.test.ts` — означення CLS і INP, момент звіту, `durationThreshold` лише для `event`, зняття слухачів                 |
 
 ### Оцінки за файлами пакета — знімок 2026-09-11
@@ -138,6 +138,15 @@
 | quality/BETA-CHECKLIST     |   90   |  55   |   75   | —                                                                     |
 | quality/HOTKEYS            |   88   |  68   |   82   | —                                                                     |
 | platform/STORAGE-NAMESPACE |   92   |  82   |   88   | —                                                                     |
+
+### STORAGE-NAMESPACE — повторна оцінка 2026-12-04
+
+Окремий повторний аудит цього критерію (не переоцінка решти таблиці): **96/100
+впровадження**. Докази: автоматичний prod/dev namespace та тест його
+неперетину; inline first-frame script бере ключі з layout metadata; ESLint
+забороняє прямий Web Storage поза фасадом і тестами; неоднозначні legacy keys
+копіюються без видалення; reset стирає лише власний `cache-` простір; фокусні
+тести перевіряють ці межі.
 | platform/SEO               |   88   |  88   |   90   | `hreflang` немає — див. відхилення про мову                           |
 | platform/I18N              |   70   |  80   |   88   | мова лише у сховищі: перекладів немає в індексі (записане відхилення) |
 | platform/DEPENDENCIES      |   85   |  72   |   85   | —                                                                     |
@@ -389,7 +398,7 @@ JS gzip на сторінку на 2026-08-27 (друкує `npm run check:build
 | `npm run check:build`                     | CI, **після** `build` і **до** деплою | canonical, og:image, `<title>`, JSON-LD, robots/sitemap **в обидва боки** (адреса з sitemap не мусить бути noindex, і навпаки — індексована сторінка мусить бути в sitemap), подвоєна база, позиція й хеш інлайн-скриптів                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Бюджет JS                                 | у складі `check:build`                | сторінка, яка перевищила **150 КБ gzip**. Міряються всі `_app/immutable/*.js`, згадані в її HTML, — не `entry/`, де в SvelteKit лежать два завантажувачі на 2 КБ і гейт не спрацював би ніколи                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
-Файли інваріантів під `src/` — **47**, і перелік стоїть під `GATE-DOC-NUMBERS`
+Файли інваріантів під `src/` — **48**, і перелік стоїть під `GATE-DOC-NUMBERS`
 (`src/doc-numbers.test.ts`), тобто новий файл сюди дописується не з доброї волі:
 `a11y-static`, `analytics-canon`, `beta-checklist`, `ci`, `color-scheme-canon`, `contrast`, `csp-hash`,
 `css-variables`, `dependencies`,
@@ -400,7 +409,7 @@ JS gzip на сторінку на 2026-08-27 (друкує `npm run check:build
 `lib/services/keySequence`, `lib/services/keyboard`, `lib/services/resetService`,
 `lib/services/storage`,
 `lib/siblings`, `lib/states/betaChecklist.svelte`, `lib/states/ui.svelte`, `lib/utils/reducedMotion`, `lib/utils/storageMigration`,
-`lighthouse-urls`, `scrollbar-canon`, `security`, `seo-head-owner`, `static-assets`, `structure`, `svelte-sources`,
+`lighthouse-urls`, `scrollbar-canon`, `security`, `seo-head-owner`, `static-assets`, `storage-namespace`, `structure`, `svelte-sources`,
 `test-runners`, `testid-conventions`.
 
 E2E живуть у кореневому `tests/` — **7** файлів, теж під `GATE-DOC-NUMBERS`:

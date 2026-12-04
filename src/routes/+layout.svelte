@@ -16,7 +16,7 @@
 	import { ui } from '#lib/states/ui.svelte.ts';
 	import { scrollbar } from '#lib/states/scrollbar.svelte.ts';
 	import { SITE_ROOT, assetUrl, canonicalUrl as canonicalFor, isHiddenRoute } from '#lib/config/site.ts';
-	import { migrateStorageKeys } from '#lib/utils/storageMigration.ts';
+	import { getStorageKey, migrateStorageKeys } from '#lib/utils/storageMigration.ts';
 	import { safeT } from '#lib/i18n/translate.ts';
 	import { errorTitle } from '#lib/i18n/errorText.ts';
 	import { onMount } from 'svelte';
@@ -301,7 +301,7 @@
 	});
 </script>
 
-<svelte:head>
+<svelte:head><meta name="theme-first-frame" content={getStorageKey('theme')} /><meta name="scrollbar-first-frame" content={getStorageKey('scrollbarMode')} />
 	<link
 		rel="icon"
 		type="image/svg+xml"

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { STORAGE_PREFIX } from '#lib/config/storage.ts';
 
 /**
- * Міграція ключів без префікса (STORAGE-NAMESPACE-v9 § Крок 4).
+ * Міграція ключів без префікса (STORAGE-NAMESPACE-v10 § Крок 4).
  *
  * ## Що тут насправді перевіряється
  *
@@ -63,15 +63,15 @@ describe('міграція ключів під префікс (§ Крок 4)', 
 		vi.restoreAllMocks();
 	});
 
-	it('значення переїжджає під префікс, старий ключ прибирається', async () => {
+	it('копіює старі значення, але зберігає непрефіксовані ключі сусідів', async () => {
 		const store = makeMemoryStorage({ theme: 'dark', lang: 'en' });
 		const migrate = await freshMigration(store);
 		migrate();
 
 		expect(store.getItem(`${STORAGE_PREFIX}theme`)).toBe('dark');
 		expect(store.getItem(`${STORAGE_PREFIX}lang`)).toBe('en');
-		expect(store.getItem('theme')).toBeNull();
-		expect(store.getItem('lang')).toBeNull();
+		expect(store.getItem('theme')).toBe('dark');
+		expect(store.getItem('lang')).toBe('en');
 	});
 
 	it('уже перенесене значення не перезаписується старим', async () => {

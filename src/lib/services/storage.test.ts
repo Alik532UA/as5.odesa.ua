@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { storage } from './storage';
-import { STORAGE_PREFIX } from '#lib/config/storage.ts';
+import { PROJECT_PREFIX, STORAGE_PREFIX, getStorageKey, storagePrefixFor } from '#lib/config/storage.ts';
 
 /** Мінімальне сховище в пам'яті — обходить особливості localStorage у jsdom. */
 function makeMemoryStorage(overrides: Partial<Storage> = {}): Storage {
@@ -40,6 +40,17 @@ describe('фасад сховища', () => {
 	afterEach(() => {
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
+	});
+
+	it('розділяє production і development префікси без перекриття', () => {
+		const prod = storagePrefixFor('prod');
+		const dev = storagePrefixFor('dev');
+
+		expect(PROJECT_PREFIX).toBe('as5.odesa.ua_');
+		expect(prod).toBe(PROJECT_PREFIX);
+		expect(dev).toBe('as5.odesa.ua-dev_');
+		expect(dev.startsWith(prod)).toBe(false);
+		expect(getStorageKey('theme')).toBe(`${STORAGE_PREFIX}theme`);
 	});
 
 	it('додає префікс до кожного ключа', () => {

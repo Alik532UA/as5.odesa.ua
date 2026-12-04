@@ -19,6 +19,7 @@ const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 
 const APP_HTML = read('src/app.html');
+const LAYOUT = read('src/routes/+layout.svelte');
 const UI = read('src/lib/states/ui.svelte.ts');
 const SCROLLBAR = read('src/lib/states/scrollbar.svelte.ts');
 
@@ -44,7 +45,7 @@ describe('SCROLLBAR § 8.2 — перший кадр дублює контрол
 	});
 
 	it('типовий режим збігається у двох місцях', () => {
-		const html = APP_HTML.match(/scrollbarMode'\)\s*\|\|\s*'([^']+)'/)?.[1];
+		const html = APP_HTML.match(/localStorage\.getItem\(scrollbarMeta\.content\)\)\s*\|\|\s*'([^']+)'/)?.[1];
 		const ui = UI.match(/scrollbarMode\s*=\s*\$state<ScrollbarMode>\('([^']+)'\)/)?.[1];
 
 		expect(html, 'типове значення в app.html не прочитано').toBeTruthy();
@@ -53,6 +54,16 @@ describe('SCROLLBAR § 8.2 — перший кадр дублює контрол
 			'розходження видно як зміну вигляду смуги під час гідрації — тобто рівно ' +
 				'те мигання, заради якого той скрипт і існує'
 		).toBe(html);
+	});
+
+	it('перший кадр отримує ключі сховища з фасадної конфігурації через метатеги', () => {
+		expect(LAYOUT).toContain(
+			'<meta name="theme-first-frame" content={getStorageKey(\'theme\')} />'
+		);
+		expect(LAYOUT).toContain(
+			'<meta name="scrollbar-first-frame" content={getStorageKey(\'scrollbarMode\')} />'
+		);
+		expect(APP_HTML).not.toMatch(/localStorage\.getItem\(\s*['"]theme['"]\s*\)/);
 	});
 
 	it('умова «є миша» збігається у двох місцях', () => {

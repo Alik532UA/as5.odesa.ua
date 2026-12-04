@@ -32,7 +32,8 @@
 		-->
 		<script>
 			try {
-				var prefix = 'as5.odesa.ua_';
+				var themeMeta = document.querySelector('meta[name="theme-first-frame"]');
+				var scrollbarMeta = document.querySelector('meta[name="scrollbar-first-frame"]');
 
 				/*
 				 * Клас, що ховає нативну смугу, СТАВИТЬСЯ ДО ПЕРШОГО КАДРУ
@@ -44,13 +45,13 @@
 				 * `states/scrollbar.svelte.ts` — цей скрипт не може їх імпортувати.
 				 * Розходження ловить `src/scrollbar-canon.test.ts`.
 				 */
-				var sb = localStorage.getItem(prefix + 'scrollbarMode') || 'custom';
+				var sb = (scrollbarMeta && localStorage.getItem(scrollbarMeta.content)) || 'custom';
 				var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 				if (fine && sb === 'custom') {
 					document.documentElement.classList.add('has-custom-scrollbar');
 				}
 
-				var t = localStorage.getItem(prefix + 'theme') || localStorage.getItem('theme');
+				var t = themeMeta && localStorage.getItem(themeMeta.content);
 				if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 					document.documentElement.setAttribute('data-theme', 'dark');
 					document.documentElement.classList.add('dark-theme');

@@ -1,16 +1,16 @@
-import { STORAGE_PREFIX } from '#lib/config/storage.ts';
+import { STORAGE_PREFIX, getStorageKey } from '#lib/config/storage.ts';
 import { storage } from '#lib/services/storage.ts';
 
 // Реекспорт: префікс переїхав у `#lib/config/storage`, поряд із `getStorageKey`.
 // Місце для константи конфігурації — конфіг, а не утиліта міграції.
-export { STORAGE_PREFIX };
+export { STORAGE_PREFIX, getStorageKey };
 
 const LEGACY_KEYS = ['theme', 'backgroundType', 'enableDynamicBackground', 'enableBlurEffect', 'lang'];
 
 /**
  * Позначка «міграцію вже виконано» — через фасад, тобто з префіксом проєкту.
  *
- * Її бракувало, і це не оптимізація (STORAGE-NAMESPACE-v9 § Крок 4 має її в
+ * Її бракувало, і це не оптимізація (STORAGE-NAMESPACE-v10 § Крок 4 має її в
  * зразку першим рядком). Без позначки міграція виконується на КОЖНОМУ
  * завантаженні сторінки — назавжди, — а не один раз після переїзду на префікси.
  *
@@ -30,11 +30,8 @@ const LEGACY_KEYS = ['theme', 'backgroundType', 'enableDynamicBackground', 'enab
 const DONE_KEY = '__migrated';
 
 /**
- * Переносить ключі без префікса під префікс проєкту. Викликається на старті.
- *
- * Видалення старого ключа лишається (§ Крок 4 називає це прямо: інакше він
- * лежить далі й наступна міграція знайде його знову), але тепер разом із
- * позначкою — тобто один раз, а не щоразу.
+ * Копіює ключі без префікса під префікс проєкту. Їхнє походження неможливо
+ * довести на спільному origin, тому оригінали не видаляються.
  */
 export function migrateStorageKeys() {
 	if (typeof window === 'undefined') return;
@@ -54,9 +51,8 @@ export function migrateStorageKeys() {
 			// Переносимо, лише якщо старе значення є, а нового ще немає.
 			if (oldValue !== null && localStorage.getItem(newKey) === null) {
 				localStorage.setItem(newKey, oldValue);
-				// Origin спільний, тому старий ключ без префікса прибираємо:
-				// інакше він лишається пасткою для сусіднього проєкту.
-				localStorage.removeItem(key);
+				// Старий ключ може належати сусідньому застосунку. Зберігаємо його:
+				// без доказу власності міграція має бути copy-only.
 			}
 		}
 	} catch (e) {

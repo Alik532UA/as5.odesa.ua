@@ -51,7 +51,8 @@ function makeMemoryStorage(overrides: Partial<Storage> = {}): Storage {
 }
 
 /** Імена кешів: два свої, два чужі. */
-const OWN_CACHES = [`${STORAGE_PREFIX}assets-v1`, `${STORAGE_PREFIX}pages`];
+const OWN_CACHES = [`${STORAGE_PREFIX}cache-assets-v1`, `${STORAGE_PREFIX}cache-pages`];
+const OTHER_OWN_CACHE = `${STORAGE_PREFIX}images`;
 const NEIGHBOUR_CACHES = ['mindstep_assets', 'workbox-precache-v2', 'slovko_words'];
 
 /**
@@ -109,7 +110,7 @@ function setupEnvironment(
 	vi.stubGlobal('caches', {
 		keys: vi.fn(async () => {
 			if (options.cachesThrows) throw new Error('Cache API заблокований');
-			return [...OWN_CACHES, ...NEIGHBOUR_CACHES];
+			return [...OWN_CACHES, OTHER_OWN_CACHE, ...NEIGHBOUR_CACHES];
 		}),
 		delete: vi.fn(async (name: string) => {
 			deleted.caches.push(name);
@@ -160,6 +161,7 @@ describe('аварійне скидання стирає лише своє (DEBU
 		const { deleted } = setupEnvironment();
 		await hardReset(false);
 		expect(deleted.caches.sort()).toEqual([...OWN_CACHES].sort());
+		expect(deleted.caches, 'кеш іншого призначення має пережити скидання').not.toContain(OTHER_OWN_CACHE);
 		for (const name of NEIGHBOUR_CACHES) {
 			expect(deleted.caches, `видалено чужий кеш ${name}`).not.toContain(name);
 		}

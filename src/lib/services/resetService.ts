@@ -87,19 +87,21 @@ export async function hardReset(askConfirmation = true): Promise<void> {
 }
 
 /**
- * Кеші — лише свої, за префіксом проєкту.
+ * Кеші — лише власні версійовані кеші, не кожен ресурс із префіксом проєкту.
  *
  * `caches.keys()` віддає імена кешів усього ORIGIN. На власному домені це й так
  * лише наші, на запасній адресі — разом із кешами сусідів. Умова названа
- * префіксом, а не переліком імен: перелік розійшовся б із тим, що справді створює
- * service worker, а префікс — те саме джерело, що в ключів сховища.
+ * `cache-` є окремим простором імен для кешів, тому спеціалізовані кеші
+ * (`${STORAGE_PREFIX}images`) не видаляються під час скидання.
  */
 async function clearOwnCaches(): Promise<void> {
 	if (!('caches' in window)) return;
 	try {
 		const names = await caches.keys();
 		await Promise.all(
-			names.filter((name) => name.startsWith(STORAGE_PREFIX)).map((name) => caches.delete(name))
+			names
+				.filter((name) => name.startsWith(`${STORAGE_PREFIX}cache-`))
+				.map((name) => caches.delete(name))
 		);
 	} catch {
 		/* Cache API недоступний або заблокований */
