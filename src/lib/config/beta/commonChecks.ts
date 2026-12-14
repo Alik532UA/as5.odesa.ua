@@ -43,6 +43,18 @@ export const COMMON_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Натисніть шестерню в шапці, оберіть темну тему й перезавантажте сторінку. Сайт мусить одразу відкритися темним — світлого спалаху на початку завантаження бути не мусить.',
 			en: 'Press the gear icon in the header, pick the dark theme and reload the page. The site must come up dark right away, with no flash of light colours while it loads.'
+		},
+		steps: {
+			uk: [
+				'У правому краї шапки натисніть іконку налаштувань (шестерня).',
+				'У групі «Тема» виберіть «Темна» і натисніть F5 (оновлення сторінки).',
+				'Перевірте, що сторінка одразу з’являється темною без білого чи світлого спалаху.'
+			],
+			en: [
+				'In the right side of the header, press the settings (gear) icon.',
+				'Under «Theme», select «Dark» and reload the page (F5).',
+				'Verify the page appears dark immediately with no bright flash during loading.'
+			]
 		}
 	},
 	{
@@ -67,6 +79,16 @@ export const COMMON_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Оберіть тему шестернею в шапці, а потім перемкніть тему системи. Тепер сайт перемикатися НЕ мусить — ваш власний вибір головніший за системний.',
 			en: 'Pick a theme with the gear in the header, then switch your system theme. Now the site must NOT follow it — your own choice outranks the system one.'
+		},
+		steps: {
+			uk: [
+				'Відкрийте шестерню в шапці й оберіть у групі «Тема» пункт «Світла» або «Темна».',
+				'Змініть системну тему на протилежну й переконайтеся, що сайт зберіг обрану вами тему.'
+			],
+			en: [
+				'Open the gear menu in the header and select «Light» or «Dark» under «Theme».',
+				'Switch the OS theme to the opposite one and confirm the site keeps your chosen theme.'
+			]
 		}
 	},
 	{
@@ -78,6 +100,16 @@ export const COMMON_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'На телефоні натисніть кнопку меню в шапці. Меню мусить розкритися на весь екран, а поточна сторінка в ньому — бути підкресленою.',
 			en: 'On a phone, press the menu button in the header. The menu must open full-screen, and the page you are on must be underlined in it.'
+		},
+		steps: {
+			uk: [
+				'Відкрийте будь-яку сторінку на телефоні (або звузьте вікно) й натисніть кнопку меню в шапці.',
+				'Перевірте, що меню розгортається на весь екран і активний пункт у ньому підкреслений.'
+			],
+			en: [
+				'Open any page on a phone (or narrow window) and tap the burger menu button in the header.',
+				'Verify the menu expands full-screen and the active route is underlined inside it.'
+			]
 		}
 	},
 	{
@@ -90,6 +122,16 @@ export const COMMON_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Відкрийте меню кнопкою в шапці й натискайте Tab. Рамка фокуса мусить ходити по пунктах меню й повертатися на хрестик; вийти на сторінку під меню вона НЕ мусить.',
 			en: 'Open the menu with the header button and press Tab repeatedly. The focus ring must cycle through the menu items and return to the close button; it must NOT escape to the page behind the menu.'
+		},
+		steps: {
+			uk: [
+				'На вузькому екрані відкрийте меню кнопкою в шапці.',
+				'Натискайте Tab до проходження всіх пунктів та переконайтеся, що фокус циклічно повертається на кнопку закриття (хрестик), не виходячи на сторінку.'
+			],
+			en: [
+				'On mobile viewport width open the menu from the header.',
+				'Press Tab repeatedly across all links and confirm focus wraps back to the close button instead of escaping behind the overlay.'
+			]
 		}
 	},
 	{
@@ -116,6 +158,16 @@ export const COMMON_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Перемкніть мову на English у шестерні. Написи мусять стати англійськими, і сторінка не мусить смикнутися чи втратити прокрутку.',
 			en: 'Switch the language to English with the gear. All labels must become English, and the page must not jump or lose its scroll position.'
+		},
+		steps: {
+			uk: [
+				'Прокрутіть трохи сторінку вниз і натисніть шестерню в шапці.',
+				'У групі «Мова» перемкніться на EN і перевірте, що всі підписи стали англійськими, а позиція прокрутки не змінилася.'
+			],
+			en: [
+				'Scroll down slightly and open the gear icon in the header.',
+				'Switch to EN under «Language» and verify all labels translate while scroll position stays intact.'
+			]
 		}
 	},
 	{
@@ -153,6 +205,16 @@ export const COMMON_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Клацніть у порожнє місце сторінки й натисніть клавішу T. Тема мусить перемкнутися. Так само L перемикає мову, а B — тло за спиною сторінки.',
 			en: 'Click an empty spot on the page and press the T key. The theme must switch. In the same way L switches the language and B switches the background behind the page.'
+		},
+		steps: {
+			uk: [
+				'Клацніть на порожній ділянці сторінки (поза полем вводу) і натисніть T — тема має перемкнутися.',
+				'Натисніть L (перемкнеться мова) та B (зміниться «Динамічний фон»).'
+			],
+			en: [
+				'Click an empty area outside any input and press T to confirm theme switches.',
+				'Press L to switch language and B to cycle the «Dynamic Background» mode.'
+			]
 		}
 	},
 	{
@@ -176,93 +238,18 @@ export const COMMON_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'У шестерні знайдіть «Гарячі клавіші» й натисніть «Вимк». Тепер клавіші T, L і B змінювати НІЧОГО не мусять, а Esc мусить і далі закривати меню.',
 			en: 'In the gear menu find "Keyboard shortcuts" and press "Off". Now the T, L and B keys must change NOTHING, while Esc must still close the menu.'
-		}
-	},
-
-	/*
-	 * ─── ДОСТУПНІСТЬ: РІВНО ТЕ, ЧОГО axe НЕ БАЧИТЬ ───────────────────────────
-	 *
-	 * З 2026-08-23 у проєкті є `tests/a11y.spec.ts` — axe над зібраним сайтом,
-	 * головна й чеклист, у світлій і темній темі. Він ловить приблизно третину
-	 * проблем доступності: те, що видно з атрибутів і обчислених кольорів.
-	 *
-	 * Пункти нижче — друга половина, і кожен названий саме тому, що машина його
-	 * не побачить у принципі: порядок фокуса — це послідовність, а не атрибут;
-	 * осмисленість підпису — це мова, а не наявність рядка; утримання фокуса —
-	 * це поведінка при натисканні.
-	 */
-	{
-		id: 'common_15',
-		tab: 'common',
-		category: { uk: 'Прохід клавіатурою', en: 'Keyboard pass' },
-		coverage: 'manual',
-		text: {
-			uk: 'Не торкаючись мишки, пройдіть головну лише клавішею Tab від початку до кінця. Рамка фокуса мусить бути видною на КОЖНОМУ кроці, а порядок — іти зверху вниз, як читається сторінка, без стрибків назад.',
-			en: 'Without touching the mouse, walk the home page with Tab alone from start to finish. The focus ring must be visible at EVERY step, and the order must go top to bottom the way the page reads, without jumping back.'
-		}
-	},
-	{
-		id: 'common_16',
-		tab: 'common',
-		category: { uk: 'Прохід клавіатурою', en: 'Keyboard pass' },
-		coverage: 'manual',
-		text: {
-			uk: 'Відкрийте меню шестерні й пройдіть Tab-ом п’ять-шість кроків. Фокус мусить лишатися ВСЕРЕДИНІ меню й не виходити на сторінку під ним; Esc мусить закривати меню й повертати фокус на саму шестерню.',
-			en: 'Open the gear menu and walk five or six Tab steps. Focus must stay INSIDE the menu and never reach the page behind it; Esc must close it and return focus to the gear itself.'
-		}
-	},
-	{
-		id: 'common_17',
-		tab: 'common',
-		category: { uk: 'Екранний читач', en: 'Screen reader' },
-		coverage: 'manual',
-		text: {
-			uk: 'Увімкніть екранний читач (Windows: Ctrl+Win+Enter) і пройдіть шапку. Кожна кнопка мусить називатися тим, що вона робить — «Тема», «Мова», «Налаштування». Назви виду «кнопка», «зображення» або сам символ іконки означають дефект.',
-			en: 'Turn on a screen reader (Windows: Ctrl+Win+Enter) and go through the header. Each button must be announced by what it does — «Theme», «Language», «Settings». Announcements like «button», «image» or the icon character itself mean a defect.'
-		}
-	},
-	{
-		id: 'common_18',
-		tab: 'common',
-		category: { uk: 'Прохід клавіатурою', en: 'Keyboard pass' },
-		coverage: 'manual',
-		negative: true,
-		text: {
-			uk: 'Пройдіть Tab-ом по головній і подивіться, чи фокус НЕ потрапляє на декоративні елементи: тло, розділювачі, іконки без дії. Кожна зупинка фокуса мусить щось робити — інакше на шляху до вмісту з’являються порожні кроки.',
-			en: 'Tab through the home page and check that focus does NOT land on decorative elements: background, dividers, icons without an action. Every focus stop must do something — otherwise there are empty steps on the way to the content.'
-		}
-	},
-	{
-		id: 'common_19',
-		tab: 'common',
-		category: { uk: 'Вибір теми', en: 'Picking a theme' },
-		coverage: 'manual',
-		testid: 'settings-theme-dark-btn',
-		text: {
-			uk: 'На комп’ютері відкрийте шестерню й наведіть курсор на кнопку теми, якою ЗАРАЗ не користуєтесь, не натискаючи. Сторінка мусить показати цю тему цілком, а щойно курсор піде — повернутися до попередньої. Самі кнопки тем мусять бути пофарбовані кожна під СВОЮ тему, а не всі під поточну.',
-			en: 'On a desktop, open the gear and hover the button of a theme you are NOT using, without clicking. The page must show that theme in full and return to the previous one as soon as the pointer leaves. The theme buttons themselves must each be coloured in THEIR OWN theme, not all in the current one.'
-		}
-	},
-	{
-		id: 'common_20',
-		tab: 'common',
-		category: { uk: 'Смуга прокрутки', en: 'Scrollbar' },
-		coverage: 'manual',
-		testid: 'scrollbar-context-menu',
-		text: {
-			uk: 'На комп’ютері подивіться на смугу прокрутки праворуч: у спокої вона бліда й вузька, під курсором товщає й наливається кольором. Потягніть її — сторінка мусить іти за нею без ривків. Клацніть по ній правою кнопкою: мусить відкритися меню з двома режимами, і вибір «Стандартна» мусить повернути звичайну системну смугу.',
-			en: 'On a desktop, look at the scrollbar on the right: at rest it is pale and thin, under the pointer it thickens and fills with colour. Drag it — the page must follow without stutter. Right-click it: a menu with two modes must open, and picking “Standard” must bring back the normal system scrollbar.'
-		}
-	},
-	{
-		id: 'common_21',
-		tab: 'common',
-		category: { uk: 'Смуга прокрутки', en: 'Scrollbar' },
-		coverage: 'manual',
-		negative: true,
-		text: {
-			uk: 'Оберіть «Стандартна» в тому меню й перезавантажте сторінку. Смуга мусить лишитися системною — власна НЕ мусить повернутися сама. Потім поверніть «Авторська» й перезавантажте ще раз: тепер на першому кадрі не мусить бути видно системної смуги, яка зникає за мить.',
-			en: 'Pick “Standard” in that menu and reload the page. The scrollbar must stay the system one — the custom one must NOT come back on its own. Then switch back to “Author’s” and reload again: on the first frame there must be no system scrollbar that disappears a moment later.'
+		},
+		steps: {
+			uk: [
+				'Відкрийте шестерню в шапці й у розширеному меню знайдіть «Гарячі клавіші».',
+				'Натисніть «Вимк», клацніть на сторінку й натисніть T, L, B — змін не має бути.',
+				'Відкрийте шестерню знову і натисніть Esc — меню має закритися.'
+			],
+			en: [
+				'Open the gear menu in the header and locate «Keyboard shortcuts».',
+				'Select «Off», click on the page and press T, L, and B — nothing should change.',
+				'Reopen the gear menu and press Esc — confirm the menu still closes.'
+			]
 		}
 	}
 ];

@@ -29,6 +29,16 @@ export const PAGE_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Натисніть кнопку з клавішами піаніно в підвалі, тоді клавішу на екрані. Мусить бути чути ноту, а сама клавіша — підсвітитися синім.',
 			en: 'Press the piano-keys button in the footer, then a key on the screen. You must hear a note, and the key itself must light up blue.'
+		},
+		steps: {
+			uk: [
+				'Прокрутіть будь-яку сторінку до підвалу та натисніть кнопку з клавішами («грати»).',
+				'У відкритому вікні віртуального піаніно натисніть будь-яку білу чи чорну клавішу — має прозвучати нота, а клавіша підсвітитися синім.'
+			],
+			en: [
+				'Scroll to the footer and press the piano button («play»).',
+				'Click any white or black key on the virtual piano — a note must play and the key highlights blue.'
+			]
 		}
 	},
 	{
@@ -40,6 +50,16 @@ export const PAGE_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'У відкритому піаніно натискайте Tab, доки рамка не стане на клавішу, і натисніть Enter. Нота мусить прозвучати так само, як від миші.',
 			en: 'With the piano open, press Tab until the focus ring lands on a key, then press Enter. The note must sound exactly as it does from a mouse click.'
+		},
+		steps: {
+			uk: [
+				'Відкрийте віртуальне піаніно через кнопку «грати» в підвалі.',
+				'Натискайте Tab до встановлення фокуса на будь-яку клавішу, потім натисніть Enter — звук має бути таким самим, як при кліку мишею.'
+			],
+			en: [
+				'Open the virtual piano via the «play» button in the footer.',
+				'Tab until a piano key has focus and press Enter — verify the note sounds cleanly.'
+			]
 		}
 	},
 	{
@@ -106,6 +126,16 @@ export const PAGE_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'На сторінці «Конкурси» натисніть синю кнопку «Сучасний погляд». Мусить відкритися нова вкладка з сайтом конкурсу, а сторінка школи — лишитися на місці.',
 			en: 'On the "Competitions" page press the blue "Modern View" button. A new tab with the competition site must open, and the school page must stay where it was.'
+		},
+		steps: {
+			uk: [
+				'У верхньому меню натисніть «Конкурси».',
+				'На сторінці «Конкурси» натисніть синю кнопку «Сучасний погляд» і перевірте, що сайт конкурсу відкрився в новій вкладці, а вкладка школи не закрилася.'
+			],
+			en: [
+				'Select «Competitions» in the top menu.',
+				'Click the blue «Modern View» button and confirm it opens in a new tab while keeping the school page intact.'
+			]
 		}
 	},
 	{
@@ -117,6 +147,16 @@ export const PAGE_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Натисніть «Для вступу» в шапці й наберіть з телефона номер, вказаний у підвалі. Дзвінок мусить піти на школу.',
 			en: 'Press "Admission" in the header and dial the phone number shown in the footer from a mobile. The call must reach the school.'
+		},
+		steps: {
+			uk: [
+				'Натисніть кнопку «ДЛЯ ВСТУПУ» в шапці (або перейдіть на сторінку вступу).',
+				'Прокрутіть до підвалу або блоку контактів і натисніть номер телефону школи на мобільному пристрої.'
+			],
+			en: [
+				'Press «ADMISSION» in the header navigation.',
+				'Tap the school phone number listed in the footer on a phone and verify the dialler launches.'
+			]
 		}
 	},
 	{

@@ -1,3 +1,4 @@
+import { COMMON_A11Y_CHECKS } from './commonA11yChecks';
 import { COMMON_CHECKS } from './commonChecks';
 import { PAGE_CHECKS } from './pageChecks';
 import { COVERAGE_ORDER, type BetaCheck, type BetaTabId, type Coverage } from './types';
@@ -11,7 +12,11 @@ export * from './types';
  * PROJECT-STRUCTURE-v8 § 7): один файл на всі пункти переріс би її вже на
  * третьому десятку, а список має рости.
  */
-export const BETA_CHECKS: readonly BetaCheck[] = [...COMMON_CHECKS, ...PAGE_CHECKS];
+export const BETA_CHECKS: readonly BetaCheck[] = [
+	...COMMON_CHECKS,
+	...COMMON_A11Y_CHECKS,
+	...PAGE_CHECKS
+];
 
 /**
  * Пункти вкладки, згруповані за рівнем покриття в порядку

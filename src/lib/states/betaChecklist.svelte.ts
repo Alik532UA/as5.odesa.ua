@@ -171,10 +171,14 @@ class BetaChecklistState {
 		return { done, total: own.length };
 	}
 
-	/** Скільки пунктів позначено САМЕ на цій версії збірки. */
+	/** Скільки пунктів позначено САМЕ на цій версії збірки, і скільки на інших. */
 	readonly progress = $derived.by(() => {
 		const done = BETA_CHECKS.filter((c) => this.marks.get(c.id)?.version === VERSION).length;
-		return { done, total: BETA_CHECKS.length };
+		const stale = BETA_CHECKS.filter((c) => {
+			const m = this.marks.get(c.id);
+			return m !== undefined && m.version !== VERSION;
+		}).length;
+		return { done, stale, total: BETA_CHECKS.length };
 	});
 
 	private line(check: BetaCheck): string {

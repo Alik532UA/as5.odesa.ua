@@ -105,6 +105,11 @@
 		<p class="beta__progress">
 			{$t('beta.progress')}
 			<strong data-testid="beta-progress-value">{progress.done} / {progress.total}</strong>
+			{#if progress.stale > 0}
+				<span class="beta__stale" data-testid="beta-stale-count">
+					{$t('beta.staleCount', { values: { count: progress.stale } })}
+				</span>
+			{/if}
 
 			<!--
 				ВЕРСІЯ ЗБІРКИ ВИДИМА (§ 8.5.1, `BETA-VERSION-VISIBLE`).
@@ -187,6 +192,10 @@
 					{/each}
 				</div>
 			</div>
+		{/if}
+
+		{#if groups.length === 0}
+			<p class="beta__empty" data-testid="beta-empty-text">{$t('beta.emptyTab')}</p>
 		{/if}
 
 		{#each groups as group, levelIndex (group.coverage)}
@@ -402,6 +411,18 @@
 
 	.beta__level {
 		margin-bottom: var(--space-2xl);
+	}
+
+	.beta__stale {
+		margin-inline-start: 0.5rem;
+		font-size: 0.85rem;
+		color: var(--color-muted-text);
+	}
+
+	.beta__empty {
+		color: var(--color-muted-text);
+		font-style: italic;
+		margin: var(--space-md) 0 var(--space-xl);
 	}
 
 	.beta__level-title {

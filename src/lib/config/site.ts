@@ -1,4 +1,5 @@
 import { resolve } from '$app/paths';
+import hiddenRoutesJson from '#lib/i18n/hidden-routes.json';
 
 /**
  * Єдине джерело публічної адреси сайту (SEO-v8 § 1).
@@ -127,7 +128,7 @@ export function assetUrl(path: string): string {
  * адресу, яка виглядає правильною й не працює, а в diff різниці не видно.
  * За цим стежить `scripts/check-build.mjs`.
  */
-export const HIDDEN_ROUTES: readonly string[] = ['/test', '/beta-test-checklists'];
+export const HIDDEN_ROUTES: readonly string[] = ['/test', `/${hiddenRoutesJson.betaChecklist}`];
 
 /** `route.id`, а не `pathname`: перший не містить бази, якою б вона не була. */
 export function isHiddenRoute(routeId: string | null): boolean {

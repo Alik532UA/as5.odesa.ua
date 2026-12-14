@@ -186,6 +186,22 @@ describe('чеклист бета-тестування', () => {
 			// доводиться щоразу, коли зі звіту треба знайти пункт за словом.
 			if (text.uk.includes("'")) bad.push(`${id}: прямий апостроф; у цьому проєкті вживається ’`);
 		}
+		const CYRILLIC_RE = /[А-Яа-яІіЇїЄєҐґ]/;
+		for (const { id, steps } of BETA_CHECKS) {
+			if (!steps) continue;
+			if (steps.uk.length === 0 || steps.uk.length !== steps.en.length) {
+				bad.push(`${id}: порожні або непарні кроки перевірки`);
+			}
+			for (const s of steps.uk) {
+				if (!s.trim() || /^\s*\d+[.)]/.test(s)) bad.push(`${id}.steps.uk: порожній чи нумерований крок`);
+				if (s.includes("'")) bad.push(`${id}.steps.uk: прямий апостроф; уживайте ’`);
+			}
+			for (const s of steps.en) {
+				if (!s.trim() || /^\s*\d+[.)]/.test(s) || CYRILLIC_RE.test(s)) {
+					bad.push(`${id}.steps.en: недійсний або неперекладений крок`);
+				}
+			}
+		}
 		expect(bad, bad.join('\n')).toEqual([]);
 	});
 
@@ -306,6 +322,16 @@ describe('чеклист бета-тестування', () => {
 	 * приховану сторінку не має з'явитися «для надійності».
 	 */
 	it('прихована сторінка НЕ закрита Disallow — інакше noindex не читають (§ 4.0)', () => {
+		const site = readFileSync('src/lib/config/site.ts', 'utf8');
+		const hiddenJson = JSON.parse(readFileSync('src/lib/i18n/hidden-routes.json', 'utf8')) as Record<
+			string,
+			string
+		>;
+		expect(site).toContain('hidden-routes.json');
+		for (const slug of Object.values(hiddenJson)) {
+			expect(HIDDEN_ROUTES).toContain(`/${slug}`);
+		}
+
 		const robots = readFileSync('static/robots.txt', 'utf8');
 		const disallowed = [...robots.matchAll(/^\s*Disallow:\s*(\S+)/gm)].map((m) => m[1]);
 

@@ -49,7 +49,9 @@ function hiddenRoutes() {
         "бо без нього Lighthouse міряв би службові сторінки й падав на їхньому noindex",
     );
   }
-  return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+  const hiddenJson = JSON.parse(readFileSync("src/lib/i18n/hidden-routes.json", "utf8"));
+  const literals = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+  return [...new Set([...literals, ...Object.values(hiddenJson).map((r) => `/${r}`)])];
 }
 
 /** `/`, `/about`, … Ендпоїнти (`sitemap.xml`) відкидаються за крапкою в імені. */

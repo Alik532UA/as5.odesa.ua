@@ -108,10 +108,10 @@ describe('позначка чеклиста несе версію збірки (
 
 	it('стара позначка НЕ рахується в поступі', async () => {
 		const stale = await freshChecklist(storeWithMark('0.0.1'));
-		expect(stale.progress).toEqual({ done: 0, total: BETA_CHECKS.length });
+		expect(stale.progress).toEqual({ done: 0, total: BETA_CHECKS.length, stale: 1 });
 
 		const fresh = await freshChecklist(storeWithMark(VERSION));
-		expect(fresh.progress).toEqual({ done: 1, total: BETA_CHECKS.length });
+		expect(fresh.progress).toEqual({ done: 1, total: BETA_CHECKS.length, stale: 0 });
 	});
 
 	it('той самий голос на СВІЖІЙ позначці знімає її, на старій — освіжає', async () => {

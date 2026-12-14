@@ -33,6 +33,7 @@
 	const uk = $derived($locale === 'uk');
 	const text = $derived(uk ? check.text.uk : check.text.en);
 	const category = $derived(uk ? check.category.uk : check.category.en);
+	const steps = $derived(check.steps ? (uk ? check.steps.uk : check.steps.en) : undefined);
 
 	/**
 	 * Локатор бере `id` пункта в kebab-case (§ 5.6, `BETA-LOCATOR-PER-CHECK`).
@@ -73,6 +74,14 @@
 		{/if}
 	</p>
 
+	{#if steps && steps.length > 0}
+		<ol class="beta-item__steps" aria-label={$t('beta.stepsLabel')} data-testid="beta-check-{tid}-list">
+			{#each steps as step, i (`${check.id}-step-${i}`)}
+				<li>{step}</li>
+			{/each}
+		</ol>
+	{/if}
+
 	<!--
 		Назва тесту під покритим пунктом (§ 8.7): коли тут щось ламається, видно,
 		ЯКИЙ САМЕ тест збрехав, — і це важливіше за звичайний баг, бо знецінює
@@ -112,19 +121,19 @@
 		--vote-ok: light-dark(#15803d, #22c55e);
 		--vote-skip: light-dark(#0284c7, #38bdf8);
 
-		border: 1px solid var(--color-border);
+		border: 2px solid var(--color-border);
 		background: var(--theme-dynamic-card-bg);
 		border-radius: var(--radius-md);
 		padding: var(--space-md);
 		margin-bottom: var(--space-md);
 		list-style: none;
-		transition: border 0.15s ease;
+		transition: border-color 0.15s ease;
 	}
 
-	.beta-item--fail { border: 2px solid var(--vote-fail); }
-	.beta-item--unclear { border: 2px solid var(--vote-unclear); }
-	.beta-item--ok { border: 2px solid var(--vote-ok); }
-	.beta-item--skip { border: 2px solid var(--vote-skip); }
+	.beta-item--fail { border-color: var(--vote-fail); }
+	.beta-item--unclear { border-color: var(--vote-unclear); }
+	.beta-item--ok { border-color: var(--vote-ok); }
+	.beta-item--skip { border-color: var(--vote-skip); }
 
 	.beta-item--stale {
 		opacity: 0.75;
@@ -134,6 +143,17 @@
 		margin: 0 0 var(--space-sm);
 		color: var(--color-body-text);
 		line-height: 1.6;
+	}
+
+	.beta-item__steps {
+		margin: 0 0 var(--space-sm);
+		padding-left: 1.25rem;
+		color: var(--color-muted-text);
+		font-size: 0.9rem;
+		line-height: 1.5;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
 	}
 
 	.beta-item--fail .beta-item__text,

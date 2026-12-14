@@ -123,11 +123,15 @@ const REQUIRED_CONTENT = {
  * оголосив кожну адресу сайту чужою: два списки, які тримають узгодженими
  * руками, розходяться на першій же новій сторінці.
  */
-const HIDDEN_ROUTES = readList(
-  "src/lib/config/site.ts",
-  /export const HIDDEN_ROUTES[^=]*=\s*\[([^\]]*)\]/,
-  "HIDDEN_ROUTES",
-);
+const hiddenRoutesJson = JSON.parse(readFileSync("src/lib/i18n/hidden-routes.json", "utf8"));
+const HIDDEN_ROUTES = [
+  ...readList(
+    "src/lib/config/site.ts",
+    /export const HIDDEN_ROUTES[^=]*=\s*\[([^\]]*)\]/,
+    "HIDDEN_ROUTES",
+  ).filter((r) => r.startsWith("/") && !r.includes("${")),
+  `/${hiddenRoutesJson.betaChecklist}`,
+];
 
 /** `/beta-test-checklists` → `beta-test-checklists.html`. */
 const hiddenFile = (route) => `${route.replace(/^\//, "")}.html`;
